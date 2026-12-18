@@ -1,112 +1,106 @@
-# Codex Git Graph
+<p align="center"><img src="plugins/git-graph/assets/icon.svg" width="72" alt="Codex Git Graph"></p>
+<h1 align="center">Codex Git Graph</h1>
+<p align="center">Explore Git history and working changes without leaving your Codex conversation.</p>
+<p align="center"><strong>macOS</strong> · Python 3.9+ · Read-only · <a href="LICENSE">MIT License</a></p>
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a><br><a href="#quick-start">Quick start</a> · <a href="docs/guide.md">User guide</a> · <a href="https://github.com/yuyu5333/codex-git-graph/issues">Report an issue</a></p>
 
-Browse local Git history and file diffs in a native Codex desktop conversation panel.
-Version **1.0.7**. Maintained by [yuyu5333](https://github.com/yuyu5333).
+---
 
-## Requirements and support
+Codex Git Graph adds an interactive commit graph to the Codex desktop side panel. Follow branch and merge history, inspect changes against a merge parent, and review staged and unstaged files alongside your conversation.
 
-- Codex desktop with plugin and native MCP app panel support, plus a working local `codex` CLI on PATH.
-- Python 3.9 or newer (`python3`) and Git at `/usr/bin/git`.
-- macOS is the known supported platform. Other platforms have not been verified; saved repository selection currently uses a macOS-style configuration path.
+The panel follows the conversation's local workspace and discovers repositories up to **five directory levels** below it. Git operations are read-only: selecting a branch filters the graph without checking it out.
 
-No pip packages, Node.js, or third-party JavaScript libraries are required. The interface currently uses Chinese labels.
+This is an independent community plugin, not an official OpenAI product or the VS Code Git Graph extension.
 
-## Install
+## Features
 
-Keep this checkout in a stable location. From any working directory, run:
+| Feature | What you can do |
+| --- | --- |
+| **Commit graph** | Browse branch and merge relationships in a compact, single-line history view. |
+| **Commit inspection** | Open changed files and patches; choose a parent when inspecting a merge. Click the selected commit again to close its details. |
+| **Working changes** | Review staged, unstaged and untracked files. Partially staged files show each comparison separately. |
+| **Workspace discovery** | Find nested repositories and linked worktrees. Relative paths distinguish repositories with matching names. |
+| **Search and filtering** | Filter by branch or search the selected history, including commits that have not yet loaded. |
+| **Incremental loading** | Fetch history as you scroll. Background checks detect changes while preserving the history you are reading. |
 
-```sh
-sh /path/to/codex-git-graph/install.sh --dry-run
-sh /path/to/codex-git-graph/install.sh
-```
+## Quick start
 
-The installer resolves the marketplace from its own location, registers it with
-`codex plugin marketplace add`, and installs `git-graph@codex-git-graph`.
-Installation updates Codex plugin configuration. It does not choose repositories by scanning your working directory.
-`--dry-run` prints planned commands without executing Codex or writing configuration.
+### Requirements
 
-Optionally configure the separate fixed-selection panel using explicit repository roots:
+- **macOS** with Git at `/usr/bin/git` and Python **3.9+** available as `python3`.
+- **Codex desktop** with plugin and native MCP app panel support.
+- A working **`codex` CLI** available on `PATH`.
 
-```sh
-sh /path/to/codex-git-graph/install.sh --repo /path/to/project-a --repo /path/to/project-b
-```
+No Node.js, pip packages, or frontend build step is required. Windows and Linux have not been verified. The panel currently uses Chinese labels.
 
-Only this explicit option writes the saved selection to
-`~/Library/Application Support/Codex Git Graph/repositories.json`; an existing selection is replaced.
-Repository basenames must be distinct. This selection belongs to **Git Graph · 已配置仓库** (`open_configured_graph`).
-
-## Open and use
-
-In a persisted local Codex conversation, invoke Git Graph and ask **打开 Git Graph**.
-The plugin skill calls `open_graph` with `{}` and opens the native conversation panel.
-The regular panel follows that conversation's workspace: a containing Git repository
-(including a linked worktree), plus Git repositories recursively inside the workspace.
-Discovery is limited to five levels below the workspace. Nested repositories use relative-path labels, so repositories with the same basename stay distinct.
-Symlink directories are not followed. Metadata, dependency and cache directories are excluded;
-see the discovery policy below.
-A workspace without any discovered repositories reports an error; it does not fall back to a saved selection.
-Temporary unsaved conversations may lack readable local metadata.
-
-The default history is HEAD. Select another branch or explicitly select all branches.
-The compact graph loads approximately one screen plus a buffer and requests later pages as you scroll.
-Search covers the selected history snapshot on the server, including commits not yet loaded.
-Select a commit to inspect changed files and patches; merge commits support parent selection.
-Working tree groups show unstaged changes (including untracked files) and staged changes separately.
-A partially staged file appears in both groups, with index-to-working-tree and HEAD-to-index diffs.
-The working changes display can be toggled. All of these views are read-only: there are no stage,
-unstage, commit, reset, or checkout controls.
-
-While visible, the panel checks metadata approximately every five seconds and on focus,
-including working tree changes when refs do not change. When reading older pages or details,
-updated history offers a refresh notice and preserves the current snapshot.
-The footer and document title show `v1.0.7`; check these after an update.
-Old conversations may need their plugin connection reloaded to pick up a new installation.
-If Codex reports an unavailable or unknown `graph` MCP server, check the plugin connection;
-reinstallation alone does not prove an existing conversation has reconnected.
-
-## Local data and limits
-
-Workspace discovery reads the exact caller thread ID through the local Codex CLI app-server's
-`thread/read` API with `includeTurns: false`, retaining only the working directory.
-It does not request conversation turns or read raw session files.
-Repository contents and history are read locally. Repository names, paths, author information,
-commit messages and patches are displayed in the panel; review these before sharing a screenshot.
-
-History pages accept 12–100 commits. Snapshots expire after 30 minutes and may require a reload.
-Commit and tracked working patches are displayed up to 450,000 decoded characters.
-Working patches also use bounded reads; untracked text reads at most 450,001 bytes before truncation.
-Oversized patches show a truncation notice; binary files have no text diff.
-Large history searches have a time budget and can fail instead of finishing immediately.
-
-A separate loopback browser viewer is available only when explicitly requested. Use the Codex
-in-app browser (`iab`); do not substitute an external browser. Its service continues until stopped:
+### Install
 
 ```sh
-python3 -B /path/to/codex-git-graph/plugins/git-graph/viewer/launch.py open --repo /path/to/project-a
-python3 -B /path/to/codex-git-graph/plugins/git-graph/viewer/launch.py stop --repo /path/to/project-a
+git clone https://github.com/yuyu5333/codex-git-graph.git
+cd codex-git-graph
+sh install.sh --dry-run
+sh install.sh
 ```
 
-## Tests
+The dry run previews the installation commands. Installation registers the local marketplace and installs `git-graph@codex-git-graph`; keep the checkout in a stable location.
+
+### Open the graph
+
+1. Open a saved local conversation in your Codex workspace.
+2. Choose **Git Graph** from the right panel's **Open** menu, or invoke the plugin with **打开 Git Graph**.
+3. Select a repository and branch. Click a commit to inspect its files and differences.
+
+The default view follows `HEAD`. The **已暂存** and **未暂存** groups show staged and unstaged changes. Expand a group and select a file to read its diff.
+
+### Update
+
+From your plugin checkout:
 
 ```sh
-python3 -B -m unittest discover -s /path/to/codex-git-graph/tests -v
+git pull --ff-only
+sh install.sh
 ```
 
-The standard-library tests import only this checkout, use isolated temporary Git fixtures with
-synthetic identity, disable fixture hooks/templates/maintenance and system/global Git config,
-and use a fake Codex command. They never install a plugin into your real Codex configuration.
-They cover history paging/search, staged and unstaged patches, stale requests, read-only behavior,
-MCP resource generation, and installer paths with spaces. Native Codex panel rendering requires
-manual validation in a supported desktop host; these tests do not simulate that UI.
+Reopen the panel after updating. Existing conversations may need their plugin connection reloaded before the new version becomes available. Check the version in the panel footer.
 
-## License and provenance
+## Repository discovery
 
-[MIT](LICENSE), copyright 2026 yuyu5333. The implementation and original SVG icon in this
-repository are user-owned work released under this license. No third-party libraries or
-vendored code are bundled. Git, Python and Codex remain external dependencies under their own licenses.
+The workspace is **level 0**. Repository markers are checked through **level 5**; directories at level 6 are not traversed. A containing Git repository is included, and nested repositories are discovered even when the workspace itself is a repository.
 
-## Recursive discovery policy
+Discovery skips symbolic-link directories and common dependency, build and cache directories. Results are cached; directory changes are checked on refresh. Scans that exceed their resource budget report an error instead of silently returning a partial result.
 
-Discovery checks up to five directory levels below the workspace (workspace depth 0; depth-5 repository markers included, depth-6 directories not traversed) and also checks for nested repositories when the workspace itself is a Git repository. Git is invoked only for repository markers, not for every directory. Complete scans are cached briefly; directory and marker metadata are checked on refresh so newly added or deleted repositories appear without restarting. A scan that exceeds its time/directory budget or cannot inspect a directory reports an explicit error instead of returning an incomplete list. The conversation panel continues checking in the background.
+For repositories outside this scope, use the separate **configured repositories** entry point. See [discovery policy and explicit configuration](docs/guide.md).
 
-The default exclusions are exact directory names: `.git`, `node_modules`, `.venv`, `venv`, `__pycache__`, `.cache`, `cache`, `caches`, `build`, `dist`, `.tox`, `.nox`, `.mypy_cache`, `.pytest_cache`, `.ruff_cache`, `.next`, `.nuxt`, `.parcel-cache`, `.yarn`, `.pnpm-store`. At most 16 workspaces are retained in the in-process cache. The cache freshness window is 2 seconds; each refresh is bounded by 5 seconds and 50,000 directories. These limits are named constants in `panel/repositories.py`; exceeding either limit is an explicit error, never a shortened list.
+## Local data and read-only behavior
+
+The plugin reads Git data locally and displays repository paths, commit metadata and file differences in the panel. Workspace resolution requests the conversation's working-directory metadata through the local Codex app server; it does not request conversation turns or read raw session files.
+
+The panel does not stage files, create commits, switch branches or modify repository history. Use your existing Git workflow for those operations. See the [user guide](docs/guide.md#local-data-and-limits) for patch size limits and data handling details.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| `codex` is not found | Make the Codex CLI available on `PATH` before running the installer. |
+| `unknown MCP server 'graph'` | Reload the conversation's plugin connection. Installation alone does not reconnect an existing conversation. |
+| A repository is missing | Check its depth, excluded directory names and symlinks, or configure it explicitly. |
+| A scan reports a budget or access error | Use a narrower workspace or the configured-repository entry point. |
+| The panel shows an older version | Reopen it and check whether the host has reloaded the plugin connection. |
+
+For detailed configuration and operating limits, see the [user guide](docs/guide.md).
+
+## Development and contributions
+
+Run the standard-library test suite from the repository root:
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+Tests use temporary Git repositories and a stub Codex command. They cover discovery, history queries, working changes, MCP resources and installation without changing your Codex configuration. Native panel rendering still requires validation in the desktop app.
+
+Bug reports and focused pull requests are welcome. Include your plugin version, host environment and a minimal reproduction. Remove private paths, repository details and credentials from logs or screenshots before sharing them.
+
+## License
+
+[MIT](LICENSE) © 2026 [yuyu5333](https://github.com/yuyu5333).
