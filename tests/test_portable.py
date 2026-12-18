@@ -133,11 +133,11 @@ class PortableTests(unittest.TestCase):
 
     def test_native_resource_and_version(self):
         data = server.dispatch('initialize', {'protocolVersion': '2025-06-18'})
-        self.assertEqual(data['serverInfo']['version'], '1.0.5')
+        self.assertEqual(data['serverInfo']['version'], '1.0.7')
         result = server.call_tool({'name': 'open_graph', 'arguments': {}})
         self.assertTrue(result)
         html = server.widget()
-        self.assertIn('v1.0.5', html)
+        self.assertIn('v1.0.7', html)
         self.assertIn('working', html)
 
     def test_installer_with_spaces_fake_codex_and_dry_run(self):

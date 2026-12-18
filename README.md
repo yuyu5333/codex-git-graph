@@ -1,7 +1,7 @@
 # Codex Git Graph
 
 Browse local Git history and file diffs in a native Codex desktop conversation panel.
-Version **1.0.5**. Maintained by [yuyu5333](https://github.com/yuyu5333).
+Version **1.0.7**. Maintained by [yuyu5333](https://github.com/yuyu5333).
 
 ## Requirements and support
 
@@ -40,8 +40,11 @@ Repository basenames must be distinct. This selection belongs to **Git Graph · 
 In a persisted local Codex conversation, invoke Git Graph and ask **打开 Git Graph**.
 The plugin skill calls `open_graph` with `{}` and opens the native conversation panel.
 The regular panel follows that conversation's workspace: a containing Git repository
-(including a linked worktree), or repositories immediately inside the workspace.
-An empty workspace reports an error; it does not fall back to a saved selection.
+(including a linked worktree), plus Git repositories recursively inside the workspace.
+Discovery is limited to five levels below the workspace. Nested repositories use relative-path labels, so repositories with the same basename stay distinct.
+Symlink directories are not followed. Metadata, dependency and cache directories are excluded;
+see the discovery policy below.
+A workspace without any discovered repositories reports an error; it does not fall back to a saved selection.
 Temporary unsaved conversations may lack readable local metadata.
 
 The default history is HEAD. Select another branch or explicitly select all branches.
@@ -56,7 +59,7 @@ unstage, commit, reset, or checkout controls.
 While visible, the panel checks metadata approximately every five seconds and on focus,
 including working tree changes when refs do not change. When reading older pages or details,
 updated history offers a refresh notice and preserves the current snapshot.
-The footer and document title show `v1.0.5`; check these after an update.
+The footer and document title show `v1.0.7`; check these after an update.
 Old conversations may need their plugin connection reloaded to pick up a new installation.
 If Codex reports an unavailable or unknown `graph` MCP server, check the plugin connection;
 reinstallation alone does not prove an existing conversation has reconnected.
@@ -101,3 +104,9 @@ manual validation in a supported desktop host; these tests do not simulate that 
 [MIT](LICENSE), copyright 2026 yuyu5333. The implementation and original SVG icon in this
 repository are user-owned work released under this license. No third-party libraries or
 vendored code are bundled. Git, Python and Codex remain external dependencies under their own licenses.
+
+## Recursive discovery policy
+
+Discovery checks up to five directory levels below the workspace (workspace depth 0; depth-5 repository markers included, depth-6 directories not traversed) and also checks for nested repositories when the workspace itself is a Git repository. Git is invoked only for repository markers, not for every directory. Complete scans are cached briefly; directory and marker metadata are checked on refresh so newly added or deleted repositories appear without restarting. A scan that exceeds its time/directory budget or cannot inspect a directory reports an explicit error instead of returning an incomplete list. The conversation panel continues checking in the background.
+
+The default exclusions are exact directory names: `.git`, `node_modules`, `.venv`, `venv`, `__pycache__`, `.cache`, `cache`, `caches`, `build`, `dist`, `.tox`, `.nox`, `.mypy_cache`, `.pytest_cache`, `.ruff_cache`, `.next`, `.nuxt`, `.parcel-cache`, `.yarn`, `.pnpm-store`. At most 16 workspaces are retained in the in-process cache. The cache freshness window is 2 seconds; each refresh is bounded by 5 seconds and 50,000 directories. These limits are named constants in `panel/repositories.py`; exceeding either limit is an explicit error, never a shortened list.
