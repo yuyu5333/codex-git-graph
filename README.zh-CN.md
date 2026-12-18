@@ -37,7 +37,20 @@ Codex Git Graph 为 Codex 桌面端侧栏提供交互式提交图。你可以沿
 
 无需 Node.js、pip 依赖或前端构建。Windows 和 Linux 尚未验证。面板当前使用中文界面。
 
-### 安装
+### 让 Codex 帮你安装
+
+**把下面这段话发给你的 Codex，让它帮你完成 Codex Git Graph 的自动安装：**
+
+```text
+请帮我安装 Codex Git Graph：https://github.com/yuyu5333/codex-git-graph。
+将仓库克隆到一个长期保留的本地目录；如果已有克隆，则复用并保留未提交的改动。先阅读仓库的 README 和 install.sh，检查当前宿主是否支持 Codex 原生插件面板，以及 python3（3.9+）、/usr/bin/git 和 codex CLI 是否可用。
+先运行安装器的 dry-run，再按仓库说明执行安装。验证 git-graph@codex-git-graph 已安装并启用；如果宿主支持，在当前对话中打开它的原生面板。
+保留我已有的 Codex 设置和项目文件。如果缺少依赖或插件连接未生效，请说明具体问题和下一步操作；未经验证不要宣称面板已正常运行。
+```
+
+Codex 会根据当前环境可用的工具执行安装。宿主权限或插件连接重新加载仍可能需要你操作。
+
+### 手动安装
 
 ```sh
 git clone https://github.com/yuyu5333/codex-git-graph.git

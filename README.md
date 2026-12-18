@@ -37,7 +37,20 @@ This is an independent community plugin, not an official OpenAI product or the V
 
 No Node.js, pip packages, or frontend build step is required. Windows and Linux have not been verified. The panel currently uses Chinese labels.
 
-### Install
+### Install with Codex
+
+**Send this prompt to your Codex agent to install Codex Git Graph:**
+
+```text
+Install Codex Git Graph from https://github.com/yuyu5333/codex-git-graph.
+Clone it into a persistent local directory, or reuse an existing checkout without overwriting local changes. Read its README and install.sh, then check that this host supports native Codex plugin panels and that python3 (3.9+), /usr/bin/git, and the codex CLI are available.
+Run the installer dry run first, then install the plugin following the repository instructions. Verify that git-graph@codex-git-graph is installed and enabled, and open its native panel in this conversation if the host supports it.
+Preserve my existing Codex settings and project files. If a dependency or plugin connection blocks installation, explain the specific issue and the required next step. Do not claim the panel is working unless you have verified it.
+```
+
+The agent performs the installation using the tools available in your Codex environment. Host permissions or a plugin connection reload may still require your action.
+
+### Manual installation
 
 ```sh
 git clone https://github.com/yuyu5333/codex-git-graph.git
