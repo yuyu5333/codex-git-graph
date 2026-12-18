@@ -50,19 +50,19 @@ class ContextReader:
                     if response.get("id") != ident:
                         continue
                     if "error" in response:
-                        raise ValueError("无法读取当前对话的本地目录元数据。")
+                        raise ValueError("Unable to read local directory metadata for the current conversation.")
                     return response["result"]
                 remaining = deadline - time.monotonic()
                 if remaining <= 0 or not selector.select(remaining):
-                    raise TimeoutError("读取当前对话目录超时。")
+                    raise TimeoutError("Timed out reading the current conversation directory.")
                 chunk = os.read(self.process.stdout.fileno(), 65536)
                 if not chunk:
-                    raise OSError("本地对话目录服务已退出。")
+                    raise OSError("The local conversation directory service has exited.")
                 self.buffer += chunk
 
     def cwd(self, thread_id):
         if not isinstance(thread_id, str) or not thread_id.strip():
-            raise ValueError("未收到当前对话标识，无法确定工作区。请从本地对话面板打开 Git Graph。")
+            raise ValueError("Missing current conversation ID; unable to determine the workspace. Open Git Graph from a local conversation panel.")
         with self.lock:
             try:
                 if self.process is None or self.process.poll() is not None:
@@ -82,13 +82,13 @@ class ContextReader:
                 result = self.request("thread/read", {"threadId": thread_id, "includeTurns": False})
                 directory = result["thread"]["cwd"]
                 if not isinstance(directory, str) or not Path(directory).is_absolute():
-                    raise ValueError("当前对话未提供有效的本地工作目录。")
+                    raise ValueError("The current conversation did not provide a valid local working directory.")
                 return Path(directory).resolve(strict=True)
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 self.close()
                 if isinstance(error, ValueError):
                     raise
-                raise ValueError("无法读取当前对话的本地工作目录，请检查 Codex CLI 和对话连接。") from None
+                raise ValueError("Unable to read the current conversation working directory. Check the Codex CLI and conversation connection.") from None
 
 
 reader = ContextReader()

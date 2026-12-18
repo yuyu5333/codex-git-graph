@@ -26,7 +26,7 @@
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         pending.delete(id);
-        reject(new Error("Codex 面板未响应，请刷新重试。"));
+        reject(new Error("The Codex panel did not respond. Refresh and try again."));
       }, 20000);
       pending.set(id, {resolve, reject, timer});
       notify({id, method, params});
@@ -35,7 +35,7 @@
 
   const ready = call("ui/initialize", {
     protocolVersion: "2026-01-26",
-    appInfo: {name: "Git Graph", version: "1.0.7"},
+    appInfo: {name: "Git Graph", version: "1.0.8"},
     appCapabilities: {availableDisplayModes: ["inline", "fullscreen"]}
   }).then(({hostContext}) => {
     notify({method: "ui/notifications/initialized", params: {}});
@@ -44,15 +44,15 @@
 
     // A host may keep the embedded card when restoring an existing conversation.
     const expand = document.createElement("button");
-    expand.textContent = "展开";
-    expand.title = "展开 Git Graph 面板";
+    expand.textContent = "Expand";
+    expand.title = "Expand the Git Graph panel";
     expand.addEventListener("click", async () => {
       expand.disabled = true;
       try {
         const result = await call("ui/request-display-mode", {mode: "fullscreen"});
         expand.hidden = result.mode === "fullscreen";
       } catch {
-        expand.textContent = "重试展开";
+        expand.textContent = "Retry expansion";
       } finally {
         expand.disabled = false;
       }
@@ -72,7 +72,7 @@
       name: "read_graph",
       arguments: {route, ...params, scope: graphScope}
     });
-    if (result.isError) throw new Error(result.content?.[0]?.text || "读取仓库失败。");
+    if (result.isError) throw new Error(result.content?.[0]?.text || "Unable to read the repository.");
     const graph = result._meta.graph;
     let label = document.getElementById("graph-context");
     if (!label) {

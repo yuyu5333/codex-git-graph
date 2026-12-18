@@ -35,7 +35,7 @@ This is an independent community plugin, not an official OpenAI product or the V
 - **Codex desktop** with plugin and native MCP app panel support.
 - A working **`codex` CLI** available on `PATH`.
 
-No Node.js, pip packages, or frontend build step is required. Windows and Linux have not been verified. The panel currently uses Chinese labels.
+No Node.js, pip packages, or frontend build step is required. Windows and Linux have not been verified. The plugin-owned interface is in English; repository names and commit content are shown unchanged.
 
 ### Install with Codex
 
@@ -64,10 +64,10 @@ The dry run previews the installation commands. Installation registers the local
 ### Open the graph
 
 1. Open a saved local conversation in your Codex workspace.
-2. Choose **Git Graph** from the right panel's **Open** menu, or invoke the plugin with **打开 Git Graph**.
+2. Choose **Git Graph** from the right panel's **Open** menu, or invoke the plugin with **Open Git Graph**.
 3. Select a repository and branch. Click a commit to inspect its files and differences.
 
-The default view follows `HEAD`. The **已暂存** and **未暂存** groups show staged and unstaged changes. Expand a group and select a file to read its diff.
+The default view follows `HEAD`. The **Staged changes** and **Unstaged changes** groups show staged and unstaged changes. Expand a group and select a file to read its diff.
 
 ### Update
 

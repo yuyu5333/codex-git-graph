@@ -8,12 +8,12 @@
 <rect x="30" y="30" width="1140" height="98" fill="#1b212b"/>
 <text x="54" y="65" font-size="20" font-weight="600">Git Graph</text>
 <rect x="198" y="44" width="190" height="32" rx="6" fill="#263344"/><text x="213" y="65">demo-workspace ▾</text>
-<text x="1094" y="65" fill="#9aaabd">↻ 刷新</text>
+<text x="1094" y="65" fill="#9aaabd">↻ Refresh</text>
 <rect x="54" y="87" width="240" height="28" rx="5" fill="#111820"/><text x="66" y="106">HEAD · main ▾</text>
-<rect x="306" y="87" width="838" height="28" rx="5" fill="#111820"/><text x="321" y="106" fill="#8495aa">搜索提交、作者、哈希</text>
+<rect x="306" y="87" width="838" height="28" rx="5" fill="#111820"/><text x="321" y="106" fill="#8495aa">Search commits, authors or hashes</text>
 <rect x="30" y="128" width="1140" height="66" fill="#161c25"/>
-<text x="54" y="153" fill="#b9c8db">▸ 已暂存，未提交 · 1 个文件</text>
-<text x="54" y="180" fill="#b9c8db">▸ 未暂存 · 2 个文件</text>
+<text x="54" y="153" fill="#b9c8db">▸ Staged changes · 1 file</text>
+<text x="54" y="180" fill="#b9c8db">▸ Unstaged changes · 2 files</text>
 <rect x="30" y="194" width="1140" height="40" fill="#1d3551"/>
 <path d="M68 214 V414 M68 254 C68 274 94 274 94 294 V334 C94 354 68 354 68 374" fill="none" stroke="#81bcff" stroke-width="2.5"/>
 <path d="M68 254 C68 274 94 274 94 294 V334 C94 354 68 354 68 374" fill="none" stroke="#d48bfa" stroke-width="2.5"/>

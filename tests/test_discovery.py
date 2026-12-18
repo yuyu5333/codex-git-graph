@@ -91,7 +91,7 @@ class DiscoveryTests(unittest.TestCase):
         self.init(root / 'a')
         self.init(root / 'z/deep/project')
         with patch.object(repos, 'SCAN_MAX_DIRECTORIES', 1):
-            with self.assertRaisesRegex(ValueError, 'limit|budget|预算|上限'):
+            with self.assertRaisesRegex(ValueError, 'limit|budget'):
                 repos.discover(root)
         self.assertEqual(len(repos.discover(root)), 2)
 

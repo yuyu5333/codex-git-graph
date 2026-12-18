@@ -8,7 +8,7 @@
 - Python 3.9 or newer (`python3`) and Git at `/usr/bin/git`.
 - macOS is the known supported platform. Other platforms have not been verified; saved repository selection currently uses a macOS-style configuration path.
 
-No pip packages, Node.js, or third-party JavaScript libraries are required. The interface currently uses Chinese labels.
+No pip packages, Node.js, or third-party JavaScript libraries are required. The plugin-owned interface is in English. Repository names, paths and commit content remain in their original language.
 
 ## Install
 
@@ -32,11 +32,11 @@ sh /path/to/codex-git-graph/install.sh --repo /path/to/project-a --repo /path/to
 
 Only this explicit option writes the saved selection to
 `~/Library/Application Support/Codex Git Graph/repositories.json`; an existing selection is replaced.
-Repository basenames must be distinct. This selection belongs to **Git Graph · 已配置仓库** (`open_configured_graph`).
+Repository basenames must be distinct. This selection belongs to **Git Graph · Saved repositories** (`open_configured_graph`).
 
 ## Open and use
 
-In a persisted local Codex conversation, invoke Git Graph and ask **打开 Git Graph**.
+In a persisted local Codex conversation, invoke Git Graph and ask **Open Git Graph**.
 The plugin skill calls `open_graph` with `{}` and opens the native conversation panel.
 The regular panel follows that conversation's workspace: a containing Git repository
 (including a linked worktree), plus Git repositories recursively inside the workspace.
@@ -58,7 +58,7 @@ unstage, commit, reset, or checkout controls.
 While visible, the panel checks metadata approximately every five seconds and on focus,
 including working tree changes when refs do not change. When reading older pages or details,
 updated history offers a refresh notice and preserves the current snapshot.
-The footer and document title show `v1.0.7`; check these after an update.
+The footer and document title show `v1.0.8`; check these after an update.
 Old conversations may need their plugin connection reloaded to pick up a new installation.
 If Codex reports an unavailable or unknown `graph` MCP server, check the plugin connection;
 reinstallation alone does not prove an existing conversation has reconnected.

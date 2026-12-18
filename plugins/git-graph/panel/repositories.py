@@ -15,14 +15,14 @@ CONFIG = Path.home() / "Library/Application Support/Codex Git Graph/repositories
 
 def repositories(paths):
     if not isinstance(paths, list) or not paths:
-        raise ValueError("请先为 Git Graph 面板配置本地仓库。")
+        raise ValueError("No repository configured. Configure local repositories for the Git Graph panel first.")
     result = {}
     for item in paths:
         path = Path(item).resolve(strict=True)
         if not (path / ".git").exists():
-            raise ValueError(f"请选择包含 .git 的仓库根目录：{path}")
+            raise ValueError(f"Select a repository root containing .git: {path}")
         if path.name in result and result[path.name] != path:
-            raise ValueError(f"仓库名称重复：{path.name}")
+            raise ValueError(f"Duplicate repository name: {path.name}")
         result[path.name] = path
     return result
 
@@ -182,7 +182,7 @@ def discover(workspace):
                 else:
                     result, seen = _scan(workspace, deadline)
                 if not result:
-                    raise ValueError(f"当前工作区未发现 Git 仓库：{workspace}。请选择仓库目录或包含仓库的项目目录。")
+                    raise ValueError(f"No Git repository found in the current workspace: {workspace}. Select a repository directory or a project containing repositories.")
                 _CACHE[workspace] = (time.monotonic(), result, seen)
                 _CACHE.move_to_end(workspace)
                 while len(_CACHE) > CACHE_MAX_WORKSPACES:
@@ -199,7 +199,7 @@ def discover(workspace):
 
 def load():
     if not CONFIG.is_file():
-        raise ValueError("请运行 install.sh 并指定面板仓库。")
+        raise ValueError("Run install.sh and specify repositories for the panel.")
     return repositories(json.loads(CONFIG.read_text()))
 
 
@@ -216,7 +216,7 @@ def main():
         json.dump([str(path) for path in resolved.values()], temp, ensure_ascii=False)
         temp.write("\n")
     os.replace(temp.name, CONFIG)
-    print(f"Git Graph 面板仓库：{', '.join(resolved)}")
+    print(f"Git Graph panel repositories: {', '.join(resolved)}")
 
 
 if __name__ == "__main__":

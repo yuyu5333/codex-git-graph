@@ -31,7 +31,7 @@ TOOLS = [
     },
     {
         "name": "open_configured_graph",
-        "title": "Git Graph · 已配置仓库",
+        "title": "Git Graph · Saved repositories",
         "description": "Open the standalone panel for the saved repository selection.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": ANNOTATIONS,
@@ -94,10 +94,10 @@ def call_tool(params):
             args.pop("repo", None)
             args["branch"] = "HEAD"
         data = read_api(repos, route, {key: str(value) for key, value in args.items()})
-        data["graphContext"] = ("工作区：" + str(directory) if scope == "workspace"
-                                else "已配置仓库（独立入口）")
+        data["graphContext"] = ("Workspace: " + str(directory) if scope == "workspace"
+                                else "Saved repositories (standalone)")
     except (KeyError, ValueError, IndexError, OSError, subprocess.SubprocessError) as error:
-        msg = str(error) if isinstance(error, ValueError) and str(error) else "无法读取所选本地仓库或提交。"
+        msg = str(error) if isinstance(error, ValueError) and str(error) else "Unable to read the selected local repository or commit."
         return {"isError": True, "content": [{"type": "text", "text": msg}]}
     # Only the app consumes history and diffs. The model receives no repository payload.
     return {"content": [], "_meta": {"graph": data}}
@@ -109,7 +109,7 @@ def dispatch(method, params):
         version = params.get("protocolVersion")
         return {"protocolVersion": version if version in versions else versions[0],
                 "capabilities": {"tools": {}, "resources": {}},
-                "serverInfo": {"name": "git-graph", "version": "1.0.7"}}
+                "serverInfo": {"name": "git-graph", "version": "1.0.8"}}
     if method == "ping":
         return {}
     if method == "tools/list":
@@ -117,7 +117,7 @@ def dispatch(method, params):
     if method == "tools/call":
         return call_tool(params)
     if method == "resources/list":
-        return {"resources": [RESOURCE, {**RESOURCE, "uri": CONFIGURED_URI, "name": "Git Graph · 已配置仓库"}]}
+        return {"resources": [RESOURCE, {**RESOURCE, "uri": CONFIGURED_URI, "name": "Git Graph · Saved repositories"}]}
     if method == "resources/templates/list":
         return {"resourceTemplates": []}
     if method == "resources/read" and params.get("uri") in {URI, CONFIGURED_URI}:
