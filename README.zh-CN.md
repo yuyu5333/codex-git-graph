@@ -6,6 +6,10 @@
 
 ---
 
+![Codex Git Graph preview](docs/assets/preview.svg)
+
+<p align="center"><sub>使用虚构数据绘制的界面示意图，非原生应用截图。</sub></p>
+
 Codex Git Graph 为 Codex 桌面端侧栏提供交互式提交图。你可以沿分支和合并关系查看历史，选择合并提交的父节点比较差异，并在同一面板中检查已暂存和未暂存的文件。
 
 面板跟随当前对话的本地工作区，默认向下发现 **5 层目录**内的 Git 仓库。所有 Git 操作均为只读：切换分支筛选项只改变图中的内容，不会执行 checkout。

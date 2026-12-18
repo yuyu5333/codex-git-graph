@@ -6,6 +6,10 @@
 
 ---
 
+![Codex Git Graph preview](docs/assets/preview.svg)
+
+<p align="center"><sub>Illustrative preview using fictional data. Layout illustration, not a native screenshot.</sub></p>
+
 Codex Git Graph adds an interactive commit graph to the Codex desktop side panel. Follow branch and merge history, inspect changes against a merge parent, and review staged and unstaged files alongside your conversation.
 
 The panel follows the conversation's local workspace and discovers repositories up to **five directory levels** below it. Git operations are read-only: selecting a branch filters the graph without checking it out.
