@@ -6,15 +6,17 @@
 
 ---
 
-![Codex Git Graph preview](docs/assets/preview.svg)
-
-<p align="center"><sub>Illustrative preview using fictional data. Layout illustration, not a native screenshot.</sub></p>
-
 Codex Git Graph adds an interactive commit graph to the Codex desktop side panel. Follow branch and merge history, inspect changes against a merge parent, and review staged and unstaged files alongside your conversation.
 
 The panel follows the conversation's local workspace and discovers repositories up to **five directory levels** below it. Git operations are read-only: selecting a branch filters the graph without checking it out.
 
 This is an independent community plugin, not an official OpenAI product or the VS Code Git Graph extension.
+
+<p align="center">
+  <img src="docs/assets/git-graph-demo.gif" width="448" alt="Git Graph in Codex showing a file diff, switching the branch filter and searching commit history">
+</p>
+
+<p align="center"><sub>Recorded with Git Graph v1.0.8 using the public <a href="https://github.com/sgl-project/sglang">SGLang</a> repository. The workspace path is hidden. · <a href="docs/assets/preview.svg">Static illustration</a></sub></p>
 
 ## Features
 
