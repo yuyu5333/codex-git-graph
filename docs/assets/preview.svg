@@ -8,7 +8,7 @@
 <rect x="30" y="30" width="1140" height="98" fill="#1b212b"/>
 <text x="54" y="65" font-size="20" font-weight="600">Git Graph</text>
 <rect x="198" y="44" width="190" height="32" rx="6" fill="#263344"/><text x="213" y="65">demo-workspace ▾</text>
-<text x="1094" y="65" fill="#9aaabd">↻ Refresh</text>
+<rect x="1112" y="44" width="32" height="32" rx="6" fill="#263344"/><g transform="translate(1116 48)" fill="none" stroke="#b9c8db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 4M20 4v6h-6"/></g>
 <rect x="54" y="87" width="240" height="28" rx="5" fill="#111820"/><text x="66" y="106">HEAD · main ▾</text>
 <rect x="306" y="87" width="838" height="28" rx="5" fill="#111820"/><text x="321" y="106" fill="#8495aa">Search commits, authors or hashes</text>
 <rect x="30" y="128" width="1140" height="66" fill="#161c25"/>

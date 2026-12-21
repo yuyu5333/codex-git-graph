@@ -58,7 +58,7 @@ unstage, commit, reset, or checkout controls.
 While visible, the panel checks metadata approximately every five seconds and on focus,
 including working tree changes when refs do not change. When reading older pages or details,
 updated history offers a refresh notice and preserves the current snapshot.
-The footer and document title show `v1.0.8`; check these after an update.
+The footer and document title show `v1.0.9`; check these after an update.
 Old conversations may need their plugin connection reloaded to pick up a new installation.
 If Codex reports an unavailable or unknown `graph` MCP server, check the plugin connection;
 reinstallation alone does not prove an existing conversation has reconnected.
