@@ -1,12 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Git Graph · v1.0.10</title>
+<title>Git Graph · v1.0.11</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;--bg:#12161d;--bar:#1b212b;--soft:#8f9db0;--text:#e1e8f2;--line:#2a323f;--blue:#81bcff;--rail:108px}body{margin:0;font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column}
-header,nav,footer,.line,.top{display:flex;align-items:center;gap:9px}header{padding:12px 14px 8px;flex-wrap:nowrap;white-space:nowrap}h1{flex:none;font-size:16px;margin:0;font-weight:650;color:#edf4ff;letter-spacing:-.4px;display:flex;gap:7px;align-items:center}h1 svg{color:#68b2ff}nav{padding:4px 14px 12px;border-bottom:1px solid var(--line)}button,select,input{font:inherit;border:1px solid #333c4b;border-radius:6px;background:var(--bar);color:var(--text);padding:5px 9px;min-width:0}button,select,summary{cursor:pointer}button:hover,select:hover,summary:hover{background:#283443}button:focus-visible,input:focus,select:focus{outline:1px solid var(--blue)}#repo{font-weight:600;max-width:42%}#branch-picker{position:relative;min-width:0;max-width:54%;flex:1.2;display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:6px;border:1px solid #333c4b;background:var(--bar)}
-#branch-picker:hover{background:#283443}
-#branch-picker:focus-within{outline:1px solid var(--blue)}
-#branch-picker::after{content:"";width:5px;height:5px;border:solid #b9c8db;border-width:0 1px 1px 0;transform:translateY(-1px) rotate(45deg);margin:0 2px;flex:none}
-#branch{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+header,nav,footer,.line,.top{display:flex;align-items:center;gap:9px}header{padding:12px 14px 8px;flex-wrap:nowrap;white-space:nowrap}h1{flex:none;font-size:16px;margin:0;font-weight:650;color:#edf4ff;letter-spacing:-.4px;display:flex;gap:7px;align-items:center}h1 svg{color:#68b2ff}nav{padding:4px 14px 12px;border-bottom:1px solid var(--line)}button,select,input{font:inherit;border:1px solid #333c4b;border-radius:6px;background:var(--bar);color:var(--text);padding:5px 9px;min-width:0}button,select,summary{cursor:pointer}button:hover,select:hover,summary:hover{background:#283443}button:focus-visible,input:focus,select:focus{outline:1px solid var(--blue)}#repo{font-weight:600;max-width:42%}#branch-picker{position:relative;min-width:0;max-width:54%;flex:1.2}
+#branch{width:100%;display:flex;align-items:center;gap:6px;text-align:left}
+#branch[aria-expanded="true"]{border-color:var(--blue)}
+#branch::after{content:"";width:5px;height:5px;border:solid #b9c8db;border-width:0 1px 1px 0;transform:translateY(-1px) rotate(45deg);margin:0 2px;flex:none}
 #branch-caption{flex:1;min-width:0}#search{flex:1;width:0;background:#10141a}#total{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #reload{margin-left:auto;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;position:relative;color:#b9c8db}
 #reload:hover{color:var(--text)}
@@ -14,7 +13,7 @@ header,nav,footer,.line,.top{display:flex;align-items:center;gap:9px}header{padd
 #total,.soft{color:var(--soft)}#list{overflow-anchor:none;overflow:auto;min-height:0;flex:1;position:relative;scrollbar-color:#3b4755 transparent}#rows{position:relative}#graph{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:1}
 .row{height:32px;display:flex;align-items:center;padding:0 14px 0 var(--rail);gap:8px;cursor:pointer;border-bottom:1px solid #242b35}
 .row:hover{background:#1b2330}.row.on{background:#1d3551;box-shadow:inset 3px 0 #6eb9ff}.row.dim{opacity:.25}.info{flex:1;min-width:0;display:flex;align-items:center;gap:12px}.title,.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.title{flex:1;min-width:40px;font-weight:520;font-size:13px;line-height:22px}.meta{flex:none;max-width:60%;display:flex;gap:7px;align-items:center;height:22px;color:#9aaabd;font-size:11px;overflow:hidden;white-space:nowrap}.hash,code,pre{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.hash{color:var(--blue)}.chip{border-radius:4px;background:#193a38;color:#79dcc1;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip.current{background:#205187;color:#cdebff}.chip.remote{background:#302847;color:#c8b4fb}.chip.tag{background:#453523;color:#ffca7b}
+.title{flex:1;min-width:40px;font-weight:400;font-size:13px;line-height:22px}.meta{flex:none;max-width:60%;display:flex;gap:7px;align-items:center;height:22px;color:#9aaabd;font-size:11px;overflow:hidden;white-space:nowrap}.hash,code,pre{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.hash{color:var(--blue)}.chip{border-radius:4px;background:#193a38;color:#79dcc1;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip.current{background:#205187;color:#cdebff}.chip.remote{background:#302847;color:#c8b4fb}.chip.tag{background:#453523;color:#ffca7b}
 #panes,#history{display:flex;flex-direction:column;flex:1;min-height:0}
 #details{display:flex;flex-direction:column;flex:none;height:40vh;min-height:min(112px,65%);max-height:calc(100% - min(76px,35%));background:#161b23}
 #details[hidden]{display:none}
@@ -31,10 +30,55 @@ body:has(#splitter.dragging){user-select:none;cursor:ns-resize}
 .chip[data-state="ahead"],.chip[data-state="diverged"],.chip[data-state="missing"],#sync[data-state="ahead"],#sync[data-state="diverged"],#sync[data-state="missing"]{background:#44331f;color:#ffd18a}
 #sync[data-state="behind"]{background:#203855;color:#98caff}
 #sync[data-state="remote"]{background:#302847;color:#c8b4fb}
-@media(max-width:550px){nav{gap:5px}#branch-picker{max-width:66%;flex:1.7;gap:4px;padding-inline:6px}#sync{padding:0 4px}}
+@media(max-width:550px){nav{gap:5px}#branch-picker{max-width:66%;flex:1.7}#branch{gap:4px;padding-inline:6px}#sync{padding:0 4px}}
+#branch-menu{position:absolute;z-index:10;top:calc(100% + 5px);left:0;width:min(max(100%,352px),calc(100vw - 28px));padding:5px;border:1px solid #364050;border-radius:10px;background:var(--bar);box-shadow:0 12px 32px #0006,0 2px 6px #0003}
+#branch-menu:not([hidden]){display:flex;flex-direction:column}
+#branch-find{display:flex;align-items:center;gap:8px;color:#99a8ba;margin:0 4px 5px;padding:0 6px 4px;border-bottom:1px solid #303947}
+#branch-filter{flex:1;background:none;border:0;padding:5px 0;outline:none}
+#branch-filter::placeholder{color:#97a6ba}
+#branch-find:focus-within{color:var(--blue)}
+#branch-current,#branch-menu label{display:flex;align-items:center;gap:9px;min-height:30px;border-radius:5px}
+#branch-current{padding-right:8px}
+#branch-menu label{position:relative;min-width:0;padding:4px 9px 4px 16px;cursor:pointer;user-select:none}
+#branch-current label{flex:1;font-weight:550;padding-right:0}
+#branch-head{padding:1px 6px;border:0;border-radius:4px;font:600 10px/16px ui-monospace,monospace;color:#a9d5ff;background:#33537a80}
+#branch-head:hover{background:#395f89}
+#branch-list{overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding-top:27px}
+#branch-list:not(:empty){border-top:1px solid #303947;margin-top:4px}
+#branch-list h3{position:sticky;top:0;z-index:1;background:var(--bar);font-size:11px;font-weight:550;color:#98a8bd;margin:0;padding:7px 9px 4px}
+#branch-menu :is(#branch-current,#branch-list label,#branch-all-row):hover{background:#ffffff0a}
+#branch-menu label:has(input:focus-visible){outline:1px solid var(--blue);outline-offset:-1px}
+#branch-menu input[type=checkbox]{appearance:none;position:absolute;left:5px;top:50%;transform:translateY(-50%);width:6px;height:6px;padding:0;border:0;border-radius:50%;margin:0;outline:none;background:transparent;cursor:pointer}
+#branch-menu input[type=checkbox]:checked{background:#59d99e}
+#branch-menu .clip{flex:1}
+#branch-menu small{white-space:nowrap;color:#a4b4c7;font-size:11px;font-weight:400}
+#branch-menu small[data-state="synced"]{color:#7dd9b4}
+#branch-menu small:is([data-state="ahead"],[data-state="diverged"],[data-state="missing"]){color:#edbf80}
+#branch-list p{padding:0 8px;color:#afbed0}
+#lane-nav:not([hidden]){display:flex;align-items:center;gap:4px;flex:none;padding-right:8px;border-right:1px solid #374252;color:#c8d6e8;font-variant-numeric:tabular-nums}
+#lane-nav button{display:grid;place-items:center;width:22px;height:18px;padding:0;background:none;border:0;color:var(--blue);font:18px/16px system-ui}
+#lane-nav button:enabled:hover{background:#32445b}
+#lane-nav button:disabled{color:#536174;cursor:default}
+footer{white-space:nowrap}
+#stamp{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){footer{gap:5px;padding-inline:8px}footer:has(#lane-nav:not([hidden])) #stamp{display:none}footer:has(#lane-nav:not([hidden])) #current{flex:1}}
 </style>
 <header><h1><svg width="19" height="21" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6v10m0-2c0-6 10-2 10-8"/><circle cx="5" cy="4" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="15" cy="4" r="2.3"/></svg>Git Graph</h1><select id="repo" aria-label="Repository"></select><span id="total"></span><button id="reload" title="Refresh" aria-label="Refresh"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 4M20 4v6h-6"/></svg></button></header>
-<nav><div id="branch-picker"><span id="branch-caption" class="clip" aria-hidden="true">Current branch</span><select id="branch" aria-label="Branch"></select><span id="sync" role="status" hidden></span></div><input id="search" type="search" placeholder="Search commits, authors or hashes" aria-label="Search"><button id="next" hidden>Next</button></nav>
+<nav><div id="branch-picker">
+ <button id="branch" aria-label="Branch" aria-expanded="false" aria-controls="branch-menu"><span id="branch-caption" class="clip">Current branch</span><span id="sync" hidden></span></button>
+ <div id="branch-menu" role="group" aria-label="Branch selection" hidden>
+  <div id="branch-find">
+   <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.7" cy="6.7" r="4.8"/><path d="m10.4 10.4 4 4"/></svg>
+   <input type="search" id="branch-filter" aria-label="Filter branches" placeholder="Filter branches and tags">
+  </div>
+  <div id="branch-current">
+   <label><input type="checkbox" id="branch-current-box"><span class="clip" id="branch-current-name"></span><small id="branch-current-status"></small></label>
+   <button id="branch-head">HEAD</button>
+  </div>
+  <label id="branch-all-row"><input type="checkbox" id="branch-all" value="ALL">All branches</label>
+  <div id="branch-list"></div>
+ </div>
+</div><input id="search" type="search" placeholder="Search commits, authors or hashes" aria-label="Search"><button id="next" hidden>Next</button></nav>
 <div id="panes"><div id="history">
 <section id="working" aria-label="Working tree changes"><div id="working-note">Loading working tree…</div><details id="working-staged"><summary>Staged changes</summary><div class="working-files"></div></details><details id="working-unstaged"><summary>Unstaged changes</summary><div class="working-files"></div></details></section>
 <main id="list"><div id="message">Loading Git history…</div><div id="rows"></div></main></div>
@@ -42,14 +86,22 @@ body:has(#splitter.dragging){user-select:none;cursor:ns-resize}
 <div id="splitter" role="separator" tabindex="0" aria-label="Resize details" aria-orientation="horizontal" aria-controls="details" title="Drag to resize · Double-click to reset"></div>
 <div class="top"><button class="hash" id="copy" title="Copy full hash"></button><strong id="headline" class="clip"></strong><button id="close" aria-label="Close details">✕</button></div><div id="content"></div></section>
 </div>
-<footer><span class="dot">●</span><span class="clip" id="current"></span><span id="stamp"></span><span title="UI version">v1.0.10</span></footer>
+<footer>
+ <div id="lane-nav" role="group" aria-label="Graph lanes" hidden>
+  <button id="lane-left" title="Previous lanes" aria-label="Previous lanes">‹</button>
+  <span id="lane-range" aria-live="polite" title="Visible graph lanes · Scroll horizontally over the graph to pan"></span>
+  <button id="lane-right" title="Next lanes" aria-label="Next lanes">›</button>
+ </div>
+ <span class="dot">●</span><span class="clip" id="current"></span><span id="stamp"></span><span title="UI version">v1.0.11</span>
+</footer>
 <script>
 const $=id=>document.getElementById(id), colors=['#64b7ff','#df92ff','#69dab5','#ffa75c','#fd7e91','#f4d362','#a6a2ff'];
 const make=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 let repo=window.gitGraphRead?'':new URLSearchParams(location.search).get('repo')||'',data=null,byId=new Map(),refs=new Map(),shown=[],selected,focusIndex=0,hits=[],seq=0,activeParent;
 let branch='HEAD',query='',epoch=0,pageBusy=false,statusBusy=false,cursor=null,hasMore=false,layout=[],lanes=[],nextColor=0,maxLane=1,searchTimer,framePending=false,liveMetadata=null;
 let working=null,workingSeq=0,workingSelection=null,workingRefreshing=false;
-const ROW=32,OVERSCAN=5;
+const ROW=32,OVERSCAN=5,LANE_LIMIT=12,LANE_STEP=15,RAIL_PADDING=24;
+let laneStart=0,laneCount=1,laneDelta=0,laneFrame=0;
 // A scroll position can change when the scrollbar range grows. Only a bounded
 // demand captured from input may page; rendering never extends that demand.
 let demandEnd=0,scrollAnchor=0,growth=null,pointerY=null,touchY=null;
@@ -98,32 +150,130 @@ function branchInfo(kind,label){
  const meaning=counts?[ahead?ahead+' ahead':'',behind?behind+' behind':''].filter(Boolean).join(', '):status;
  return {state,short:status,upstream,description:'Local · '+label+' · '+meaning+(upstream?' · '+upstream:'')};
 }
+const picker=$('branch'),menu=$('branch-menu'),choices=$('branch-list'),filter=$('branch-filter');
+function selectedKeys(){
+ if(branch.startsWith('MULTI:'))return JSON.parse(branch.slice(6));
+ if(branch==='HEAD')return data.head&&data.current!=='HEAD'?['heads/'+data.current]:[];
+ return branch==='ALL'||branch.startsWith('tags/')?[]:[branch];
+}
+function toggleBranch(key){
+ // All, HEAD and tags are shortcuts. A named branch starts a fresh set after All.
+ if(key==='ALL'||key==='HEAD')return key;
+ if(key.startsWith('tags/'))return branch===key?'ALL':key;
+ const keys=new Set(selectedKeys());
+ for(const missing of data.missingBranches||[])keys.delete(missing);
+ if(keys.has(key))keys.delete(key);else keys.add(key);
+ if(!keys.size)return 'ALL';
+ return keys.size===1?[...keys][0]:'MULTI:'+JSON.stringify([...keys].sort());
+}
+function checkChoices(){
+ if(menu.hidden)return;
+ const selected=new Set(branch.startsWith('tags/')?[branch]:selectedKeys());
+ const current=$('branch-current-box');
+ current.checked=branch==='HEAD'||selected.has(current.value);
+ $('branch-all').checked=branch==='ALL';
+ for(const box of choices.querySelectorAll('input')){
+  const checked=selected.has(box.value);
+  if(box.checked!==checked)box.checked=checked;
+ }
+}
+function showTracking(node,info){
+ node.dataset.state=info.state;
+ node.textContent=info.state==='synced'?'Synced':info.short;
+}
+function buildChoices(){
+ const needle=filter.value.toLowerCase().trim(),fragment=document.createDocumentFragment();
+ const current=$('branch-current-box'),named=data.current!=='HEAD'&&!!data.head;
+ current.value=named?'heads/'+data.current:'HEAD';
+ const name=data.current==='HEAD'?'Detached HEAD':data.current;
+ $('branch-current-name').textContent=name;
+ current.setAttribute('aria-label',named?'Local '+name:name);
+ const info=named?branchInfo('heads',name):{description:name,state:'',short:''};
+ current.parentElement.title=info.description;
+ showTracking($('branch-current-status'),info);
+ for(const [kind,title,prefix] of [['heads','Local branches','Local'],['remotes','Remote branches','Remote'],['tags','Tags','Tag']]){
+  let started=false;
+  for(const [,type,name] of data.refs){
+   if(type!==kind||kind+'/'+name===current.value||!name.toLowerCase().includes(needle))continue;
+   if(!started){fragment.append(make('h3',title));started=true}
+   const info=branchInfo(kind,name),row=make('label'),box=make('input');
+   box.type='checkbox';box.value=kind+'/'+name;
+   box.setAttribute('aria-label',prefix+' '+name);
+   row.title=info.description;
+   row.append(box,make('span',name,'clip'));
+   if(kind==='heads'){
+    const status=make('small');showTracking(status,info);row.append(status);
+   }
+   fragment.append(row);
+  }
+ }
+ if(!fragment.childElementCount&&needle&&!name.toLowerCase().includes(needle))fragment.append(make('p','No matching branches or tags'));
+ choices.replaceChildren(fragment);choices.scrollTop=0;checkChoices();
+}
+function sizeMenu(){
+ if(!menu.hidden)menu.style.maxHeight=Math.min(420,innerHeight-picker.getBoundingClientRect().bottom-14)+'px';
+}
+function closeMenu(){
+ menu.hidden=true;picker.setAttribute('aria-expanded','false');choices.replaceChildren();
+}
+function openMenu(){
+ if(!data||data.repo!==repo)return;
+ menu.hidden=false;picker.setAttribute('aria-expanded','true');
+ filter.value='';sizeMenu();buildChoices();filter.focus({preventScroll:true});
+}
+function choose(key){
+ const next=toggleBranch(key);
+ if(next===branch){checkChoices();return}
+ branch=next;
+ branchPicker(data);
+ // Coalesce rapid clicks and invalidate any in-flight page immediately.
+ clearTimeout(searchTimer);++epoch;pageBusy=false;statusBusy=false;hasMore=false;
+ searchTimer=setTimeout(()=>{searchTimer=null;query=$('search').value.trim();load()},90);
+}
+picker.onclick=()=>menu.hidden?openMenu():closeMenu();
+filter.oninput=buildChoices;
+menu.onchange=e=>{if(e.target.type==='checkbox')choose(e.target.value)};
+$('branch-head').onclick=()=>choose('HEAD');
+$('branch-picker').onkeydown=e=>{
+ if(menu.hidden){
+  if(e.key==='ArrowDown'){e.preventDefault();openMenu()}
+  return;
+ }
+ e.stopPropagation();
+ if(e.key==='Escape'){e.preventDefault();closeMenu();picker.focus()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();
+  const items=[filter,...menu.querySelectorAll('input[type=checkbox]')];
+  const i=items.indexOf(e.target)+(e.key==='ArrowDown'?1:-1);
+  items[Math.max(0,Math.min(i,items.length-1))].focus();
+ }
+};
+function closeOutside(e){if(!menu.hidden&&!$('branch-picker').contains(e.target))closeMenu()}
+document.addEventListener('pointerdown',closeOutside);
+document.addEventListener('focusin',closeOutside);
+window.addEventListener('resize',sizeMenu);
 function branchPicker(d){
- const picker=$('branch'),badge=$('sync');
+ const badge=$('sync'),caption=$('branch-caption');
  const head=d.current==='HEAD'?'Detached HEAD':'HEAD · '+d.current;
- picker.replaceChildren(new Option(head,'HEAD'),new Option('All branches','ALL'));
- const groups=new Map();
- for(const [kind,title] of [['heads','Local branches'],['remotes','Remote branches'],['tags','Tags']]){
-  const group=make('optgroup');group.label=title;groups.set(kind,group);
+ $('branch-head').title='Follow '+head;
+ if(branch.startsWith('MULTI:')){
+  const keys=selectedKeys();
+  caption.textContent=keys.length+' branches · '+keys.map(k=>k.slice(k.indexOf('/')+1)).join(', ');
+  picker.title=keys.map(key=>(key.startsWith('heads/')?'Local · ':'Remote · ')+key.slice(key.indexOf('/')+1)).join('\n');
+  badge.hidden=true;
+ }else{
+  const key=branch==='HEAD'?'heads/'+d.current:branch,slash=key.indexOf('/');
+  const info=slash<0?{state:'',short:''}:branchInfo(key.slice(0,slash),key.slice(slash+1));
+  const missing=d.missingBranches?.includes(branch);
+  caption.textContent=branch==='HEAD'?head:branch==='ALL'?'All branches':(missing?'Deleted · ':'')+key.slice(slash+1);
+  badge.hidden=branch==='ALL'||missing||(branch==='HEAD'&&(d.current==='HEAD'||!d.head));
+  badge.dataset.state=info.state;
+  badge.textContent=info.short;
+  badge.title=picker.title=badge.hidden?caption.textContent:
+   info.description+' · Based on local refs. Fetch in Git to update remote information.';
  }
- for(const [,kind,label] of d.refs){
-  const info=branchInfo(kind,label);
-  const suffix=kind==='heads'?' · '+info.short+(info.upstream?' · '+info.upstream:''):'';
-  const opt=new Option(label+suffix,kind+'/'+label);
-  opt.title=info.description;groups.get(kind).append(opt);
- }
- for(const group of groups.values())if(group.childElementCount)picker.append(group);
- picker.value=branch;
- if(picker.selectedIndex<0){picker.add(new Option('Deleted · '+branch,branch));picker.value=branch}
- const key=branch==='HEAD'?'heads/'+d.current:branch,slash=key.indexOf('/');
- const info=slash<0?{state:'',short:''}:branchInfo(key.slice(0,slash),key.slice(slash+1));
- $('branch-caption').textContent=branch==='HEAD'||slash<0||d.selectionMissing?picker.selectedOptions[0].textContent:key.slice(slash+1);
- badge.hidden=branch==='ALL'||d.selectionMissing||(branch==='HEAD'&&(d.current==='HEAD'||!d.head));
- badge.dataset.state=info.state;
- badge.textContent=info.short;
- badge.title=picker.title=badge.hidden?picker.selectedOptions[0].textContent:
-  info.description+' · Based on local refs. Fetch in Git to update remote information.';
- badge.setAttribute('aria-label',badge.title);
+ picker.setAttribute('aria-label','Branch: '+caption.textContent);
+ checkChoices();
 }
 function chip([id,kind,label]){
  const head=kind==='heads'&&label===data.current,info=branchInfo(kind,label);
@@ -138,8 +288,17 @@ function chip([id,kind,label]){
 function day(d){return d.slice(0,10)}
 function viewport(){return $('list').clientHeight||640}
 function pageSize(){return Math.max(12,Math.min(100,Math.ceil(viewport()/ROW)+OVERSCAN*2))}
-function jump(id){let i=shown.findIndex(r=>r[0]===id);if(i<0)return false;let top=i*ROW,list=$('list');if(top<list.scrollTop)list.scrollTop=top;else if(top+ROW>list.scrollTop+viewport())list.scrollTop=top+ROW-viewport();render();return true}
+function jump(id){
+ const i=shown.findIndex(r=>r[0]===id);if(i<0)return false;
+ const top=i*ROW,list=$('list'),lane=layout[i].i;
+ if(!query&&(lane<laneStart||lane>=laneStart+laneCount))laneStart=lane-Math.floor(laneCount/2);
+ if(top<list.scrollTop)list.scrollTop=top;
+ else if(top+ROW>list.scrollTop+viewport())list.scrollTop=top+ROW-viewport();
+ render();return true
+}
 function metadata(d){
+ const changed=data?.version!==d.version;
+ if(d.repo!==repo)closeMenu();
  data={...data,...d,rows:shown};repo=d.repo;
  refs=new Map();for(let t of d.refs){if(!refs.has(t[0]))refs.set(t[0],[]);refs.get(t[0]).push(t)}
  $('repo').replaceChildren(...d.repos.map(x=>new Option(x,x)));$('repo').value=repo;
@@ -151,11 +310,13 @@ function metadata(d){
   const name=label.slice(label.indexOf('/')+1);
   if(locals.get(name)===id)matchingTips.set(name,label);
  }
- const preferred=branch==='HEAD'||branch==='ALL'?'heads/'+d.current:branch;
+ const preferred=new Set(branch==='ALL'||branch==='HEAD'?['heads/'+d.current]:
+  branch.startsWith('MULTI:')?selectedKeys():[branch]);
  for(const list of refs.values()){
-  const index=list.findIndex(([,kind,label])=>kind+'/'+label===preferred);
+  const index=list.findIndex(([,kind,label])=>preferred.has(kind+'/'+label));
   if(index>0)list.unshift(list.splice(index,1)[0]);
  }
+ if(changed&&!menu.hidden)buildChoices();
  branchPicker(d);
  $('current').textContent=d.current+'  ·  '+short(d.head);
  $('stamp').textContent='Local read-only  ·  '+new Date().toLocaleTimeString('en-US',{hour12:false});
@@ -163,7 +324,6 @@ function metadata(d){
  if(selected&&$('detail-refs'))$('detail-refs').replaceChildren(...(refs.get(selected)||[]).map(chip));
 }
 function appendLayout(rows){
- const x=i=>18+i*15;
  const lane=id=>({id,c:colors[nextColor++%colors.length]});
  for(let [id,ps] of rows){let i=lanes.findIndex(l=>l.id===id);if(i<0){i=lanes.length;lanes.push(lane(id))}
  const here=lanes[i],after=lanes.slice();after.splice(i,1);
@@ -174,7 +334,7 @@ function appendLayout(rows){
 }
 function emptyGraph(){
  clearWorking();closeDetails();data=null;shown=[];byId=new Map();refs=new Map();layout=[];lanes=[];maxLane=1;liveMetadata=null;hasMore=false;cursor=null;
- $('branch-caption').textContent='Current branch';$('sync').hidden=true;$('repo').replaceChildren();$('branch').replaceChildren(new Option('Current branch','HEAD'),new Option('All branches','ALL'));$('current').textContent='';render();
+ $('branch-caption').textContent='Current branch';$('sync').hidden=true;$('repo').replaceChildren();closeMenu();picker.setAttribute('aria-label','Branch');picker.title='';$('current').textContent='';render();
 }
 function refreshNotice(message=''){
  const button=$('reload');
@@ -188,8 +348,7 @@ async function load(preserve=false){
  pageBusy=false;statusBusy=false;cursor=null;hasMore=false;liveMetadata=null;demandEnd=0;scrollAnchor=0;growth=null;
  if(working&&working.repo!==repo)clearWorking();
  if(!preserve){
-  $('sync').hidden=true;
-  $('branch-caption').textContent=$('branch').selectedOptions[0]?.textContent||'Current branch';
+  if(!data||data.repo!==repo){closeMenu();$('sync').hidden=true;$('branch-caption').textContent='Current branch'}
   closeDetails();$('list').scrollTop=0;shown=[];byId=new Map();layout=[];lanes=[];nextColor=0;maxLane=1;render()}
  $('message').textContent='Loading Git history…';
  await page(true,token,preserve?oldScroll:null);
@@ -205,17 +364,20 @@ async function page(first=false,token=epoch,restore=null){
  if(first){if(data&&d.repo!==data.repo)closeDetails();branch=d.branch||branch;query=d.query??query;shown=[];byId=new Map();layout=[];lanes=[];nextColor=0;maxLane=1}
  appendLayout(d.rows);shown.push(...d.rows);for(let r of d.rows)byId.set(r[0],r);
  metadata(!first&&liveMetadata?{...d,...liveMetadata,selectionVersion:data.selectionVersion}:d);cursor=d.nextCursor;hasMore=d.hasMore;
- $('message').textContent=shown.length?'':query?'No matches in the full history of the selected branch.':'This branch has no commits yet.';
+ $('message').textContent=shown.length?'':query?'No matches in the selected history.':'This branch has no commits yet.';
  render();if(first&&(!working||working.repo!==repo||restore!==null))void refreshWorking(token);
  if(restore!==null){$('list').scrollTop=Math.min(restore,Math.max(0,shown.length*ROW-viewport()));render()}
- }catch(e){if(token===epoch){$('message').textContent=e.message+'. Click Refresh to reload.';if(!first){hasMore=false;refreshNotice('Snapshot expired')}else emptyGraph()}}
+ }catch(e){if(token===epoch){$('message').textContent=e.message+'. Click Refresh to reload.';if(!first){hasMore=false;refreshNotice('Snapshot expired')}
+ else if(data&&data.repo===repo&&branch!=='HEAD'&&branch!=='ALL'){
+  refreshNotice('Edit the selected branches');branchPicker(data);
+ }else emptyGraph()}}
  finally{if(token===epoch)pageBusy=false}
 }
 async function poll(){
- if(statusBusy||pageBusy||searchTimer)return;const token=epoch;statusBusy=true;
+ if(!menu.hidden||statusBusy||pageBusy||searchTimer)return;const token=epoch;statusBusy=true;
  try{let d=await read('status',{branch:data?branch:'HEAD'});if(token!==epoch)return;liveMetadata=d;
  if(data&&d.repo===repo&&d.workingVersion!==working?.workingVersion)await refreshWorking(token);if(token!==epoch)return;
- if(!data||d.repo!==repo){repo=d.repo;branch=d.branch||'HEAD';query='';$('search').value='';closeDetails();await load()}else if(d.selectionMissing){let frozen=data.selectionVersion;metadata(d);data.selectionVersion=frozen;refreshNotice('Branch deleted · Select another branch');render()}else if(d.selectionVersion!==data.selectionVersion){if($('list').scrollTop>0||selected){let frozen=data.selectionVersion;metadata(d);data.selectionVersion=frozen;refreshNotice('Branch updated');render()}else await load(true)}else if(d.version!==data.version){metadata(d);render()}
+ if(!data||d.repo!==repo){repo=d.repo;branch=d.branch||'HEAD';query='';$('search').value='';closeDetails();await load()}else if(d.selectionMissing){let frozen=data.selectionVersion;metadata(d);data.selectionVersion=frozen;refreshNotice(branch.startsWith('MULTI:')?'Branch unavailable · Edit selection':'Branch deleted · Select another branch');render()}else if(d.selectionVersion!==data.selectionVersion){if($('list').scrollTop>0||selected){let frozen=data.selectionVersion;metadata(d);data.selectionVersion=frozen;refreshNotice('Branch updated');render()}else await load(true)}else if(d.version!==data.version){metadata(d);render()}
  }catch(e){if(token===epoch){
  if(/No Git repository found|No repository configured|not.*repository|repository root|directory does not exist/i.test(e.message)){emptyGraph();$('message').textContent=e.message;}
  else if(/Selected branch or tag/.test(e.message)){refreshNotice('Branch unavailable · Select another branch');}
@@ -223,6 +385,31 @@ async function poll(){
  }}
  finally{if(token===epoch)statusBusy=false}
 }
+// Keep lane indices in the complete graph. Only the drawing window moves.
+function laneWindow(list){
+ const capacity=Math.floor(((list.clientWidth||innerWidth)*.35-RAIL_PADDING)/LANE_STEP);
+ laneCount=Math.min(maxLane,LANE_LIMIT,Math.max(1,capacity));
+ laneStart=query?0:Math.max(0,Math.min(laneStart,maxLane-laneCount));
+ const end=laneStart+laneCount,overflow=!query&&maxLane>laneCount;
+ $('lane-nav').hidden=!overflow;
+ if(overflow){
+  const range=(laneStart+1)+'–'+end+' / '+maxLane;
+  if($('lane-range').textContent!==range)$('lane-range').textContent=range;
+  $('lane-left').disabled=laneStart===0;
+  $('lane-right').disabled=end===maxLane;
+ }else laneDelta=0;
+ const width=query?18:RAIL_PADDING+laneCount*LANE_STEP;
+ document.documentElement.style.setProperty('--rail',width+'px');
+ return width;
+}
+function panLanes(delta){
+ const next=Math.max(0,Math.min(maxLane-laneCount,laneStart+delta));
+ if(next===laneStart)return;
+ laneStart=next;
+ if(!laneFrame)laneFrame=requestAnimationFrame(()=>{laneFrame=0;render()});
+}
+$('lane-left').onclick=()=>panLanes(-laneCount);
+$('lane-right').onclick=()=>panLanes(laneCount);
 function render(){
  const list=$('list'),first=Math.max(0,Math.floor(list.scrollTop/ROW)-OVERSCAN),last=Math.min(shown.length,Math.ceil((list.scrollTop+viewport())/ROW)+OVERSCAN);
  $('rows').style.height=shown.length*ROW+'px';
@@ -232,10 +419,19 @@ function render(){
  $('next').hidden=true;
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='graph';svg.style.top=Math.max(0,first-1)*ROW+'px';
  let paths='',circles='',fragment=document.createDocumentFragment(),origin=Math.max(0,first-1)*ROW;
- const x=i=>18+i*15;
+ const w=laneWindow(list),end=laneStart+laneCount;
+ const x=i=>18+(i-laneStart)*LANE_STEP;
  if(!query)for(let n=Math.max(0,first-1);n<last;n++){
  let [id,ps]=shown[n],l=layout[n],y=n*ROW+ROW/2-origin;
- for(let [a,b,c] of l.edges)paths+='<path fill="none" d="M'+x(a)+' '+y+' C'+x(a)+' '+(y+ROW/2)+' '+x(b)+' '+(y+ROW/2)+' '+x(b)+' '+(y+ROW)+'" stroke="'+c+'" stroke-width="2.1"/>';
+ for(let [a,b,c] of l.edges){
+  if((a<laneStart&&b<laneStart)||(a>=end&&b>=end))continue;
+  paths+='<path fill="none" d="M'+x(a)+' '+y+' C'+x(a)+' '+(y+ROW/2)+' '+x(b)+' '+(y+ROW/2)+' '+x(b)+' '+(y+ROW)+'" stroke="'+c+'" stroke-width="2.1"/>';
+ }
+ if(l.i<laneStart||l.i>=end){
+  const left=l.i<laneStart,tip=left?2:w-5,base=tip+(left?6:-6);
+  circles+='<path d="M'+base+' '+(y-4)+' L'+tip+' '+y+' L'+base+' '+(y+4)+' Z" fill="'+l.c+'"><title>Lane '+(l.i+1)+'</title></path>';
+  continue;
+ }
  circles+='<circle cx="'+x(l.i)+'" cy="'+y+'" r="'+(id===data.head?6:ps.length>1?5:4)+'" fill="'+(ps.length>1?'#111822':l.c)+'" stroke="'+l.c+'" stroke-width="2.1"/>';
  }
  for(let n=first;n<last;n++){
@@ -254,16 +450,19 @@ function render(){
  }
  meta.append(make('span',author,'clip'),make('time',day(date)));box.append(label,meta);row.append(box);fragment.append(row)
  }
- let w=query?18:x(maxLane)+6;document.documentElement.style.setProperty('--rail',w+'px');svg.setAttribute('width',w);svg.setAttribute('height',(last-Math.max(0,first-1))*ROW+ROW);svg.innerHTML=paths+circles;
+ const height=(last-Math.max(0,first-1))*ROW+ROW;
+ svg.setAttribute('width',w);svg.setAttribute('height',height);
+ // Clip crossing curves before the margins reserved for off-screen nodes.
+ svg.innerHTML=paths?'<svg x="10" width="'+(LANE_STEP*laneCount+1)+'" height="'+height+'" overflow="hidden"><g transform="translate(-10 0)">'+paths+'</g></svg>'+circles:circles;
  const focused=document.activeElement?.id;$('rows').replaceChildren(svg,fragment);if(focused?.startsWith('r'))$(focused)?.focus({preventScroll:true});scrollAnchor=list.scrollTop;
 }
 async function locateParent(id){
  if(jump(id)){details(id);return}
  let note=$('parent-location');if(!note){note=make('div',undefined,'soft');note.id='parent-location';$('content').append(note)}
  if(query){note.textContent='The parent commit is outside the search results. Clear the search to locate it.';return}
- if(!hasMore){note.textContent='The parent commit is outside the selected branch history.';return}
+ if(!hasMore){note.textContent='The parent commit is outside the selected history.';return}
  note.textContent='Loading the next page to locate the parent commit…';await page();
- if(jump(id)){details(id);return}note.textContent=hasMore?'The parent commit is not loaded yet. Click Locate again to load the next page.':'The parent commit is outside the selected branch history.';
+ if(jump(id)){details(id);return}note.textContent=hasMore?'The parent commit is not loaded yet. Click Locate again to load the next page.':'The parent commit is outside the selected history.';
 }
 // Keep the split across file selections without persisting any workspace data.
 const splitter=$('splitter'),panel=$('details'),panes=$('panes');
@@ -375,13 +574,27 @@ async function workingDetails(group,file){
 }
 for(let group of ['staged','unstaged'])$('working-'+group).ontoggle=()=>renderWorkingGroup(group);
 
-$('branch').onchange=()=>{clearTimeout(searchTimer);searchTimer=null;branch=$('branch').value;query=$('search').value.trim();load()};
 $('repo').onchange=()=>{clearTimeout(searchTimer);searchTimer=null;repo=$('repo').value;branch='HEAD';query='';$('search').value='';if(!window.gitGraphRead)history.replaceState(null,'','/?repo='+encodeURIComponent(repo));load()};
 $('reload').onclick=()=>{clearTimeout(searchTimer);searchTimer=null;query=$('search').value.trim();load(true)};$('close').onclick=closeDetails;
 $('search').oninput=()=>{clearTimeout(searchTimer);++epoch;pageBusy=false;statusBusy=false;hasMore=false;searchTimer=setTimeout(()=>{searchTimer=null;query=$('search').value.trim();load()},250)};
-$('search').placeholder='Search full history of selected branch';
+$('search').placeholder='Search selected history';
 $('list').onscroll=scrolled;
-$('list').addEventListener('wheel',e=>{if(e.deltaY>0)wantMore(e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?viewport():1))},{passive:true});
+$('list').addEventListener('wheel',e=>{
+ const unit=e.deltaMode===1?20:e.deltaMode===2?viewport():1;
+ const horizontal=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
+ if(!$('lane-nav').hidden&&horizontal&&(e.shiftKey||Math.abs(horizontal)>Math.abs(e.deltaY))){
+  const box=$('list').getBoundingClientRect();
+  if(e.clientX-box.left<RAIL_PADDING+laneCount*LANE_STEP){
+   e.preventDefault();
+   laneDelta+=horizontal*unit;
+   const steps=Math.trunc(laneDelta/LANE_STEP);
+   laneDelta-=steps*LANE_STEP;
+   if(steps)panLanes(steps);
+   return;
+  }
+ }
+ if(e.deltaY>0&&!e.shiftKey)wantMore(e.deltaY*unit);
+},{passive:false});
 $('list').addEventListener('pointerdown',e=>{const box=$('list').getBoundingClientRect();pointerY=e.clientX>=box.right-20?e.clientY:null},{passive:true});
 window.addEventListener('pointermove',e=>{if(pointerY===null)return;const delta=e.clientY-pointerY;pointerY=e.clientY;if(delta>0)wantMore(delta*Math.max(1,$('list').scrollHeight/viewport()))},{passive:true});
 window.addEventListener('pointerup',()=>{pointerY=null});

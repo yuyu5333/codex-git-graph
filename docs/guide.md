@@ -46,7 +46,19 @@ see the discovery policy below.
 A workspace without any discovered repositories reports an error; it does not fall back to a saved selection.
 Temporary unsaved conversations may lack readable local metadata.
 
-The default history is HEAD. Select another branch or explicitly select all branches.
+The graph opens at HEAD. Use the branch menu to view a single branch, a tag,
+**All branches**, or a selection of branches.
+
+Click branch names in the menu to add or remove them. The graph updates
+immediately and the menu stays open. Filtering by name keeps your selections.
+Choose **All branches** to clear the selection and show all history. The next
+branch you click becomes the only selection. Clearing the last check also
+returns to **All branches**. Choose **HEAD** to follow the checked-out branch.
+Click outside the menu or press Escape to close it.
+
+The graph shows each shared commit once. Search and scrolling cover only the
+selected histories. Changing the view leaves your checked-out branch and
+working tree untouched.
 
 The branch picker groups local branches, remote-tracking branches and tags.
 The badge compares a local branch with its configured upstream. Hover over the
@@ -69,6 +81,10 @@ contacting a remote. Run `git fetch` separately to update them. The configured
 upstream can differ from the destination of a push.
 
 The compact graph loads approximately one screen plus a buffer and requests later pages as you scroll.
+It shows up to 12 lanes at a time, with fewer lanes in narrow panels.
+Use the footer arrows, scroll horizontally over the graph, or hold Shift while
+scrolling to see more lanes. The commit text stays in place. A small colored
+arrow marks a node outside the visible lanes. Select its row to reveal the node.
 Search covers the selected history snapshot on the server, including commits not yet loaded.
 Select a commit to inspect changed files and patches; merge commits support parent selection.
 Working tree groups show unstaged changes (including untracked files) and staged changes separately.
@@ -79,7 +95,7 @@ unstage, commit, reset, or checkout controls.
 While visible, the panel checks metadata approximately every five seconds and on focus,
 including working tree changes when refs do not change. When reading older pages or details,
 updated history offers a refresh notice and preserves the current snapshot.
-The footer and document title show `v1.0.10`; check these after an update.
+The footer and document title show `v1.0.11`; check these after an update.
 Old conversations may need their plugin connection reloaded to pick up a new installation.
 If Codex reports an unavailable or unknown `graph` MCP server, check the plugin connection;
 reinstallation alone does not prove an existing conversation has reconnected.

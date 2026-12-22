@@ -26,7 +26,7 @@ This is an independent community plugin, not an official OpenAI product or the V
 | **Commit inspection** | Open changed files and patches; choose a parent when inspecting a merge. Click the selected commit again to close its details. |
 | **Working changes** | Review staged, unstaged and untracked files. Partially staged files show each comparison separately. |
 | **Workspace discovery** | Find nested repositories and linked worktrees. Relative paths distinguish repositories with matching names. |
-| **Search and filtering** | Filter by branch or search the selected history, including commits that have not yet loaded. |
+| **Search and filtering** | View one, several, or all branches. Search the selected history, including commits that have not yet loaded. |
 | **Incremental loading** | Fetch history as you scroll. Background checks detect changes while preserving the history you are reading. |
 
 ## Quick start

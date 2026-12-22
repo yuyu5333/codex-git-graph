@@ -90,6 +90,56 @@ class PortableTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             history.read_api(self.repos, 'history', {'limit': 12, 'query': 'other', 'cursor': first['nextCursor']})
 
+    def test_selected_branch_union_search_paging_and_status(self):
+        self.git('branch', 'topic,one', 'HEAD~1')
+        self.git('fast-import', '--quiet', input=(
+            b'commit refs/remotes/origin/topic\ncommitter Fixture <fixture@example.invalid> 1700000020 +0000\n'
+            b'data 12\nremote work\nfrom refs/heads/main~3\n\ndone\n'))
+        keys = ['heads/topic,one', 'remotes/origin/topic']
+        branch = 'MULTI:' + json.dumps(keys)
+        params = {'branch': branch, 'limit': 12}
+        first = history.read_api(self.repos, 'history', params)
+        self.assertTrue(first['hasMore'])
+        second = history.read_api(self.repos, 'history', dict(params, cursor=first['nextCursor']))
+        rows = first['rows'] + second['rows']
+        expected = self.git('rev-list', 'topic,one', 'refs/remotes/origin/topic').decode().splitlines()
+        self.assertCountEqual([r[0] for r in rows], expected)
+        self.assertEqual(len(rows), 16)
+        self.assertEqual([r[4] for r in history.read_api(
+            self.repos, 'history', dict(params, query='remote work'))['rows']], ['remote work'])
+        self.assertFalse(history.read_api(self.repos, 'history', dict(params, query='revision 16'))['rows'])
+        with self.assertRaisesRegex(ValueError, 'Cursor'):
+            history.read_api(self.repos, 'history', dict(params, cursor=first['nextCursor'], branch='ALL'))
+        self.git('branch', 'unrelated', 'HEAD~4')
+        self.assertEqual(first['selectionVersion'], history.read_api(self.repos, 'status', params)['selectionVersion'])
+        self.git('branch', '-f', 'topic,one', 'HEAD')
+        self.assertNotEqual(first['selectionVersion'], history.read_api(self.repos, 'status', params)['selectionVersion'])
+        self.git('update-ref', '-d', 'refs/remotes/origin/topic')
+        status = history.read_api(self.repos, 'status', params)
+        self.assertTrue(status['selectionMissing'])
+        self.assertEqual(status['missingBranches'], ['remotes/origin/topic'])
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            history.read_api(self.repos, 'history', params)
+        frozen = history.read_api(self.repos, 'history', dict(params, cursor=first['nextCursor']))
+        self.assertEqual(frozen['rows'], second['rows'])
+
+    def test_multi_branch_protocol_and_same_tip(self):
+        self.git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        branch = 'MULTI:' + json.dumps(['heads/main', 'remotes/origin/main'])
+        with patch.object(server, 'load', return_value=self.repos):
+            result = server.call_tool({'name': 'read_graph', 'arguments': {
+                'scope': 'configured', 'route': 'history', 'branch': branch}})
+        self.assertEqual(result['content'], [])
+        graph = result['_meta']['graph']
+        self.assertEqual(graph['branch'], branch)
+        self.assertEqual(len(graph['rows']), 16)
+        self.assertFalse(graph['selectionMissing'])
+        for raw in ['not-json', '[]', '{}', '["HEAD", "ALL"]', '[null,"heads/main"]',
+                    '["heads/main","heads/main"]', '["heads/main","tags/v1"]',
+                    '["heads/main","--all"]', '["heads/main","heads/main~1"]']:
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                history.read_api(self.repos, 'history', {'branch': 'MULTI:' + raw})
+
     def test_branch_tracking_and_ref_updates(self):
         def status():
             return history.read_api(self.repos, 'status', {'branch': 'HEAD'})
@@ -188,11 +238,11 @@ class PortableTests(unittest.TestCase):
 
     def test_native_resource_and_version(self):
         data = server.dispatch('initialize', {'protocolVersion': '2025-06-18'})
-        self.assertEqual(data['serverInfo']['version'], '1.0.10')
+        self.assertEqual(data['serverInfo']['version'], '1.0.11')
         result = server.call_tool({'name': 'open_graph', 'arguments': {}})
         self.assertTrue(result)
         html = server.widget()
-        self.assertIn('v1.0.10', html)
+        self.assertIn('v1.0.11', html)
         self.assertIn('working', html)
 
     def test_installer_with_spaces_fake_codex_and_dry_run(self):
