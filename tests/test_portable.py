@@ -90,6 +90,61 @@ class PortableTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             history.read_api(self.repos, 'history', {'limit': 12, 'query': 'other', 'cursor': first['nextCursor']})
 
+    def test_branch_tracking_and_ref_updates(self):
+        def status():
+            return history.read_api(self.repos, 'status', {'branch': 'HEAD'})
+
+        self.git('remote', 'add', 'origin', 'https://example.invalid/repo.git')
+        self.git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        self.git('branch', 'other', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/other', 'HEAD')
+        before = status()
+        self.assertEqual(before['tracking']['main']['state'], 'untracked')
+        self.git('branch', '--set-upstream-to=origin/main', 'main')
+        same = status()
+        self.assertNotEqual(before['version'], same['version'])
+        self.assertEqual(before['selectionVersion'], same['selectionVersion'])
+        self.assertEqual(same['tracking']['main'], {'state': 'synced', 'upstream': 'origin/main'})
+        self.assertEqual(same['tracking']['other']['state'], 'untracked')
+        self.git('update-ref', 'refs/remotes/origin/main', 'HEAD~3')
+        self.git('branch', 'topic', 'HEAD~5')
+        self.git('branch', '--set-upstream-to=origin/main', 'topic')
+        page = history.read_api(self.repos, 'history', {'limit': 12})
+        self.assertEqual(page['tracking']['main'], dict(state='ahead', upstream='origin/main', ahead=3, behind=0))
+        self.assertEqual(page['tracking']['topic'], dict(state='behind', upstream='origin/main', ahead=0, behind=2))
+        with patch.object(history, 'git', wraps=history.git) as calls:
+            self.assertEqual(status()['tracking'], page['tracking'])
+            self.assertFalse(any('upstream:track' in str(c) for c in calls.call_args_list))
+        self.git('update-ref', '-d', 'refs/remotes/origin/main')
+        self.assertEqual(status()['tracking']['main']['state'], 'missing')
+        more = history.read_api(self.repos, 'history', {'limit': 12, 'cursor': page['nextCursor']})
+        self.assertEqual(more['tracking'], page['tracking'])
+
+    def test_diverged_branch_and_local_upstream(self):
+        self.git('remote', 'add', 'fork', 'https://example.invalid/repo.git')
+        self.git('fast-import', '--quiet', input=(
+            b'commit refs/remotes/fork/trunk\ncommitter Fixture <fixture@example.invalid> 1700000020 +0000\n'
+            b'data 5\nfork\nfrom refs/heads/main~2\n\ndone\n'))
+        self.git('branch', '--set-upstream-to=fork/trunk', 'main')
+        self.git('branch', '--track', 'child', 'main')
+        data = history.read_api(self.repos, 'history', {'branch': 'ALL'})
+        self.assertEqual(data['tracking']['main'], dict(state='diverged', upstream='fork/trunk', ahead=2, behind=1))
+        self.assertEqual(data['tracking']['child']['state'], 'local')
+        self.assertNotIn('fork/trunk', data['tracking'])
+
+    def test_tracking_timeout_preserves_history_without_guessing(self):
+        self.git('remote', 'add', 'origin', 'https://example.invalid/repo.git')
+        self.git('update-ref', 'refs/remotes/origin/main', 'HEAD~2')
+        self.git('branch', '--set-upstream-to=origin/main', 'main')
+        with patch.object(history, 'tracking_counts', side_effect=subprocess.TimeoutExpired('git', 1)):
+            page = history.read_api(self.repos, 'history', {'limit': 12})
+        self.assertEqual(len(page['rows']), 12)
+        self.assertEqual(page['tracking']['main'], dict(state='different', upstream='origin/main'))
+        self.git('checkout', '--detach', 'HEAD')
+        detached = history.read_api(self.repos, 'status', {})
+        self.assertEqual(detached['current'], 'HEAD')
+        self.assertEqual(detached['tracking']['main']['ahead'], 2)
+
     def test_discovery_does_not_use_saved_selection(self):
         self.assertEqual(repositories.discover(self.repo), self.repos)
         self.assertEqual(repositories.discover(self.base), self.repos)
@@ -133,11 +188,11 @@ class PortableTests(unittest.TestCase):
 
     def test_native_resource_and_version(self):
         data = server.dispatch('initialize', {'protocolVersion': '2025-06-18'})
-        self.assertEqual(data['serverInfo']['version'], '1.0.9')
+        self.assertEqual(data['serverInfo']['version'], '1.0.10')
         result = server.call_tool({'name': 'open_graph', 'arguments': {}})
         self.assertTrue(result)
         html = server.widget()
-        self.assertIn('v1.0.9', html)
+        self.assertIn('v1.0.10', html)
         self.assertIn('working', html)
 
     def test_installer_with_spaces_fake_codex_and_dry_run(self):

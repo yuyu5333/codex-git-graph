@@ -65,6 +65,54 @@ _SNAPSHOT_TTL = 1800
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
+@functools.lru_cache(maxsize=16)
+def tracking_counts(repo, pairs):
+    """Batch only mismatched upstream tips. Reuse the result across status polls."""
+    if not pairs or git(repo, 'rev-parse', '--is-shallow-repository', timeout=1).strip() == 'true':
+        return {}
+    # The second read must describe the same refs as the metadata snapshot.
+    fmt = '%(refname)%09%(objectname)%09%(upstream)%09%(upstream:track,nobracket)'
+    names = {'refs/heads/' + label for label, _, _, _ in pairs}
+    names.update(upstream for _, _, upstream, _ in pairs)
+    raw = git(repo, 'for-each-ref', '--format=' + fmt, *sorted(names), timeout=1)
+    rows = [line.split('\t') for line in raw.splitlines()]
+    objects = {ref: oid for ref, oid, _, _ in rows}
+    counts = {}
+    for ref, oid, upstream, track in rows:
+        ahead = re.search(r'ahead ([0-9]+)', track)
+        behind = re.search(r'behind ([0-9]+)', track)
+        if ahead or behind:
+            counts[(ref, oid, upstream, objects.get(upstream))] = (int(ahead[1]) if ahead else 0, int(behind[1]) if behind else 0)
+    return counts
+
+def branch_tracking(repo, upstreams, tips):
+    result, pairs = {}, []
+    for label, (upstream, remote) in upstreams.items():
+        if not upstream:
+            result[label] = dict(state='untracked')
+        elif remote == '.' or not upstream.startswith('refs/remotes/'):
+            result[label] = dict(state='local' if remote == '.' else 'unknown',
+                                 upstream=upstream.removeprefix('refs/heads/'))
+        else:
+            other = tips.get(upstream.removeprefix('refs/'))
+            oid = tips.get('heads/' + label)
+            state = 'missing' if not other else 'synced' if oid == other else 'different'
+            result[label] = dict(state=state, upstream=upstream[len('refs/remotes/'):])
+            if state == 'different':
+                pairs.append((label, oid, upstream, other))
+    try:
+        counts = tracking_counts(repo, tuple(pairs))
+    except (OSError, subprocess.SubprocessError):
+        # A slow comparison should never prevent opening the graph.
+        return result
+    for label, oid, upstream, other in pairs:
+        key = ('refs/heads/' + label, oid, upstream, other)
+        if key in counts:
+            ahead, behind = counts[key]
+            result[label].update(ahead=ahead, behind=behind,
+                                 state='diverged' if ahead and behind else 'ahead' if ahead else 'behind')
+    return result
+
 def metadata(repo, repos, branch='HEAD', deadline=None, allow_missing=False):
     deadline = deadline or time.monotonic() + 12
     def read(*args):
@@ -79,19 +127,22 @@ def metadata(repo, repos, branch='HEAD', deadline=None, allow_missing=False):
     except subprocess.CalledProcessError:
         head = ''
     try:
-        current = read('symbolic-ref', '--short', 'HEAD').strip()
+        current = read('symbolic-ref', 'HEAD').strip().removeprefix('refs/heads/')
     except subprocess.CalledProcessError:
         current = 'HEAD'
     refs = []
     commit_tips = {}
-    raw = read('for-each-ref', '--format=%(objectname)%09%(*objectname)%09%(refname)%09%(symref)%09%(objecttype)%09%(*objecttype)',
+    upstreams = {}
+    raw = read('for-each-ref', '--format=%(objectname)%09%(*objectname)%09%(refname)%09%(symref)%09%(objecttype)%09%(*objecttype)%09%(upstream)%09%(upstream:remotename)',
               'refs/heads', 'refs/remotes', 'refs/tags')
     for line in raw.splitlines():
-        oid, deref, name, sym, kind_type, peeled_type = line.split('\t')
+        oid, deref, name, sym, kind_type, peeled_type, upstream, remote = line.split('\t')
         if sym:
             continue
         _, kind, label = name.split('/', 2)
         refs.append([deref or oid, kind, label])
+        if kind == 'heads':
+            upstreams[label] = (upstream, remote)
         if (peeled_type or kind_type) == 'commit':
             commit_tips[kind + '/' + label] = deref or oid
         elif kind_type == 'tag':
@@ -114,7 +165,8 @@ def metadata(repo, repos, branch='HEAD', deadline=None, allow_missing=False):
     label = next(name for name, path in repos.items() if Path(path) == Path(repo))
     data = dict(repos=list(repos), repo=label, head=head, current=current, refs=refs, branch=branch)
     data['selectionMissing'] = branch not in ('HEAD', 'ALL') and branch not in commit_tips
-    data['version'] = fingerprint([list(repos), label, head, current, refs])
+    data['tracking'] = branch_tracking(repo, upstreams, commit_tips)
+    data['version'] = fingerprint([list(repos), label, head, current, refs, data['tracking']])
     data['selectionVersion'] = fingerprint(tips)
     return data, tips
 

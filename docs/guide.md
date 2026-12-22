@@ -47,6 +47,27 @@ A workspace without any discovered repositories reports an error; it does not fa
 Temporary unsaved conversations may lack readable local metadata.
 
 The default history is HEAD. Select another branch or explicitly select all branches.
+
+The branch picker groups local branches, remote-tracking branches and tags.
+The badge compares a local branch with its configured upstream. Hover over the
+picker or a graph label to see the upstream name.
+
+| Badge | Meaning |
+| --- | --- |
+| ✓ Synced | Both tips point to the same commit. |
+| ↑2 | Two local commits are absent from the upstream history. |
+| ↓3 | Three upstream commits are absent locally. |
+| ↑2 ↓3 | Both sides have unique commits. |
+| Same tip | A same-named remote branch points to this commit, but tracking is unset or unknown. |
+| No upstream | No tracking relationship is set. A remote copy may still exist. |
+| Upstream missing | The configured remote-tracking reference is unavailable locally. |
+| Local upstream | This branch tracks another local branch. |
+| Tips differ | Exact counts are unavailable, for example in a shallow clone. |
+
+These comparisons use local Git references. Refresh reads them again without
+contacting a remote. Run `git fetch` separately to update them. The configured
+upstream can differ from the destination of a push.
+
 The compact graph loads approximately one screen plus a buffer and requests later pages as you scroll.
 Search covers the selected history snapshot on the server, including commits not yet loaded.
 Select a commit to inspect changed files and patches; merge commits support parent selection.
@@ -58,7 +79,7 @@ unstage, commit, reset, or checkout controls.
 While visible, the panel checks metadata approximately every five seconds and on focus,
 including working tree changes when refs do not change. When reading older pages or details,
 updated history offers a refresh notice and preserves the current snapshot.
-The footer and document title show `v1.0.9`; check these after an update.
+The footer and document title show `v1.0.10`; check these after an update.
 Old conversations may need their plugin connection reloaded to pick up a new installation.
 If Codex reports an unavailable or unknown `graph` MCP server, check the plugin connection;
 reinstallation alone does not prove an existing conversation has reconnected.
