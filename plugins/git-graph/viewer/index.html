@@ -10,15 +10,27 @@ header,nav,footer,.line,.top{display:flex;align-items:center;gap:9px}header{padd
 .row{height:32px;display:flex;align-items:center;padding:0 14px 0 var(--rail);gap:8px;cursor:pointer;border-bottom:1px solid #242b35}
 .row:hover{background:#1b2330}.row.on{background:#1d3551;box-shadow:inset 3px 0 #6eb9ff}.row.dim{opacity:.25}.info{flex:1;min-width:0;display:flex;align-items:center;gap:12px}.title,.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title{flex:1;min-width:40px;font-weight:520;font-size:13px;line-height:22px}.meta{flex:none;max-width:60%;display:flex;gap:7px;align-items:center;height:22px;color:#9aaabd;font-size:11px;overflow:hidden;white-space:nowrap}.hash,code,pre{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.hash{color:var(--blue)}.chip{border-radius:4px;background:#193a38;color:#79dcc1;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip.current{background:#205187;color:#cdebff}.chip.remote{background:#302847;color:#c8b4fb}.chip.tag{background:#453523;color:#ffca7b}
-#details{border-top:1px solid #43566e;background:#161b23;overflow:auto;max-height:40vh;min-height:123px;resize:vertical}#details[hidden]{display:none}.top{position:sticky;top:0;padding:9px 14px;background:#202837;z-index:2}.top strong{flex:1}#content{padding:10px 15px 16px}.line{flex-wrap:wrap;margin:0 0 7px}.line button{font:12px ui-monospace,Menlo,monospace;padding:2px 5px;color:#a0ccff}.line button.active{background:#284562;border-color:#4993dd}.note{white-space:pre-wrap;font:inherit;margin:6px 0;overflow-wrap:anywhere}details{border-top:1px solid var(--line)}summary{padding:5px 2px;font:12px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.status{color:#83c4ff;padding-right:11px}.status.A{color:#6bdfab}.status.D{color:#ff9e9d}pre{margin:0;overflow:auto;background:#11171f;line-height:1.6}pre span{display:block;min-width:100%;width:max-content;padding:0 8px}.plus{background:#143327;color:#91e1ba}.minus{background:#3a2027;color:#fea7b4}.hunk{color:#88bfff;background:#182c43}footer{background:#1a202a;border-top:1px solid var(--line);padding:5px 14px;font-size:11px;color:#a9b6c7}#stamp{margin-left:auto}.dot{color:#71dab3}#message{padding:17px;font-size:13px}#message:empty{display:none}#close{padding:1px 7px}#count{font-size:12px}.line .hash{font-size:12px}.meta time{flex:none;margin-left:8px}.meta .hash{flex:none}.meta .clip{max-width:120px}.meta .chip{max-width:180px}
-@media(max-width:550px){header,nav{padding-left:9px;padding-right:9px}h1{font-size:14px}#total{display:none}.row{padding-right:9px}.meta{gap:5px}.meta time{display:none}.title{font-size:12px}.chip{max-width:64%}#details{max-height:45vh}.top{padding:8px}.top strong{font-size:12px}.line{gap:6px}#content{padding:9px}#repo{max-width:48%}}
-#working{flex:none;max-height:27vh;overflow:auto;border-bottom:1px solid var(--line);background:#161c25}#working>details{border-top:0}#working summary{padding:5px 14px;font:inherit;color:#b9c8db}#working .working-files{max-height:18vh;overflow:auto;padding:0 9px 6px}#working button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:3px;overflow-wrap:anywhere;padding:4px 10px}#working button:hover,#working button.on{background:#24374e}#working-note{padding:3px 14px;color:var(--soft)}
+#panes,#history{display:flex;flex-direction:column;flex:1;min-height:0}
+#details{display:flex;flex-direction:column;flex:none;height:40vh;min-height:min(112px,65%);max-height:calc(100% - min(76px,35%));background:#161b23}
+#details[hidden]{display:none}
+#splitter{flex:none;height:11px;display:grid;place-items:center;background:#202837;border-top:1px solid #43566e;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+#splitter::before{content:"";width:38px;height:3px;border-radius:2px;background:#72849c}
+#splitter:is(:hover,:focus-visible,.dragging){background:#253d58;border-color:var(--blue)}
+#splitter:is(:hover,:focus-visible,.dragging)::before{background:var(--blue)}
+body:has(#splitter.dragging){user-select:none;cursor:ns-resize}
+.top{flex:none;padding:2px 14px 8px;background:#202837;z-index:2}.top strong{flex:1}#content{overflow:auto;flex:1;min-height:0;padding:10px 15px 16px}.line{flex-wrap:wrap;margin:0 0 7px}.line button{font:12px ui-monospace,Menlo,monospace;padding:2px 5px;color:#a0ccff}.line button.active{background:#284562;border-color:#4993dd}.note{white-space:pre-wrap;font:inherit;margin:6px 0;overflow-wrap:anywhere}details{border-top:1px solid var(--line)}summary{padding:5px 2px;font:12px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.status{color:#83c4ff;padding-right:11px}.status.A{color:#6bdfab}.status.D{color:#ff9e9d}pre{margin:0;overflow:auto;background:#11171f;line-height:1.6}pre span{display:block;min-width:100%;width:max-content;padding:0 8px}.plus{background:#143327;color:#91e1ba}.minus{background:#3a2027;color:#fea7b4}.hunk{color:#88bfff;background:#182c43}footer{background:#1a202a;border-top:1px solid var(--line);padding:5px 14px;font-size:11px;color:#a9b6c7}#stamp{margin-left:auto}.dot{color:#71dab3}#message{padding:17px;font-size:13px}#message:empty{display:none}#close{padding:1px 7px}#count{font-size:12px}.line .hash{font-size:12px}.meta time{flex:none;margin-left:8px}.meta .hash{flex:none}.meta .clip{max-width:120px}.meta .chip{max-width:180px}
+@media(max-width:550px){header,nav{padding-left:9px;padding-right:9px}h1{font-size:14px}#total{display:none}.row{padding-right:9px}.meta{gap:5px}.meta time{display:none}.title{font-size:12px}.chip{max-width:64%}#details{height:45vh}.top{padding:2px 8px 8px}.top strong{font-size:12px}.line{gap:6px}#content{padding:9px}#repo{max-width:48%}}
+#working{flex:none;max-height:min(27vh,calc(100% - 32px));overflow:auto;border-bottom:1px solid var(--line);background:#161c25}#working>details{border-top:0}#working summary{padding:5px 14px;font:inherit;color:#b9c8db}#working .working-files{max-height:18vh;overflow:auto;padding:0 9px 6px}#working button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:3px;overflow-wrap:anywhere;padding:4px 10px}#working button:hover,#working button.on{background:#24374e}#working-note{padding:3px 14px;color:var(--soft)}
 </style>
 <header><h1><svg width="19" height="21" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6v10m0-2c0-6 10-2 10-8"/><circle cx="5" cy="4" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="15" cy="4" r="2.3"/></svg>Git Graph</h1><select id="repo" aria-label="Repository"></select><span id="total"></span><button id="reload" title="Refresh" aria-label="Refresh"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 4M20 4v6h-6"/></svg></button></header>
 <nav><select id="branch" aria-label="Branch"></select><input id="search" type="search" placeholder="Search commits, authors or hashes" aria-label="Search"><button id="next" hidden>Next</button></nav>
+<div id="panes"><div id="history">
 <section id="working" aria-label="Working tree changes"><div id="working-note">Loading working tree…</div><details id="working-staged"><summary>Staged changes</summary><div class="working-files"></div></details><details id="working-unstaged"><summary>Unstaged changes</summary><div class="working-files"></div></details></section>
-<main id="list"><div id="message">Loading Git history…</div><div id="rows"></div></main>
-<section id="details" hidden><div class="top"><button class="hash" id="copy" title="Copy full hash"></button><strong id="headline" class="clip"></strong><button id="close" aria-label="Close details">✕</button></div><div id="content"></div></section>
+<main id="list"><div id="message">Loading Git history…</div><div id="rows"></div></main></div>
+<section id="details" hidden>
+<div id="splitter" role="separator" tabindex="0" aria-label="Resize details" aria-orientation="horizontal" aria-controls="details" title="Drag to resize · Double-click to reset"></div>
+<div class="top"><button class="hash" id="copy" title="Copy full hash"></button><strong id="headline" class="clip"></strong><button id="close" aria-label="Close details">✕</button></div><div id="content"></div></section>
+</div>
 <footer><span class="dot">●</span><span class="clip" id="current"></span><span id="stamp"></span><span title="UI version">v1.0.9</span></footer>
 <script>
 const $=id=>document.getElementById(id), colors=['#64b7ff','#df92ff','#69dab5','#ffa75c','#fd7e91','#f4d362','#a6a2ff'];
@@ -163,13 +175,69 @@ async function locateParent(id){
  note.textContent='Loading the next page to locate the parent commit…';await page();
  if(jump(id)){details(id);return}note.textContent=hasMore?'The parent commit is not loaded yet. Click Locate again to load the next page.':'The parent commit is outside the selected branch history.';
 }
+// Keep the split across file selections without persisting any workspace data.
+const splitter=$('splitter'),panel=$('details'),panes=$('panes');
+let drag=null;
+function bounds(){
+ const height=panes.clientHeight||1;
+ return {height,min:Math.min(112,height*.65),max:height-Math.min(76,height*.35)};
+}
+function describeSplit(){
+ if(panel.hidden)return;
+ const {height,min,max}=bounds();
+ for(const [key,value] of [['min',min],['max',max],['now',panel.getBoundingClientRect().height]])
+  splitter.setAttribute('aria-value'+key,Math.round(100*value/height));
+}
+function sizeDetails(px){
+ const {height,min,max}=bounds();
+ panel.style.height=100*Math.max(min,Math.min(max,px))/height+'%';
+ describeSplit();
+}
+function endResize(event){
+ if(!drag||(event&&event.pointerId!==drag.id))return;
+ const id=drag.id;
+ drag=null;
+ splitter.classList.remove('dragging');
+ if(splitter.hasPointerCapture(id))splitter.releasePointerCapture(id);
+}
+splitter.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||drag)return;
+ e.preventDefault();
+ splitter.focus({preventScroll:true});
+ splitter.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,y:e.clientY,start:panel.getBoundingClientRect().height};
+ splitter.classList.add('dragging');
+});
+splitter.addEventListener('pointermove',e=>{
+ if(drag&&drag.id===e.pointerId)sizeDetails(drag.start+drag.y-e.clientY);
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])splitter.addEventListener(type,endResize);
+window.addEventListener('blur',()=>endResize());
+function resetSplit(){panel.style.height='';describeSplit()}
+splitter.ondblclick=resetSplit;
+splitter.onkeydown=e=>{
+ const {min,max}=bounds(),current=panel.getBoundingClientRect().height;
+ const targets={ArrowUp:current+24,ArrowDown:current-24,Home:max,End:min};
+ if(e.key==='Enter')resetSplit();
+ else if(Object.hasOwn(targets,e.key))sizeDetails(targets[e.key]);
+ else return;
+ e.preventDefault();e.stopPropagation();
+};
+// Resize only the rendered rows. Changing the split must not request more history.
+if(window.ResizeObserver){
+ const observer=new ResizeObserver(entries=>{
+  describeSplit();
+  if(data&&entries.some(entry=>entry.target===$('list')))render();
+ });
+ observer.observe($('list'));observer.observe(panel);
+}
 function toggleCommit(id){if(selected===id&&!$('details').hidden)closeDetails();else details(id)}
-function closeDetails(){seq++;workingSelection=null;document.querySelectorAll('#working button.on').forEach(e=>e.classList.remove('on'));if(selected)$('r'+selected)?.classList.remove('on');selected=null;$('details').hidden=true}
+function closeDetails(){endResize();seq++;workingSelection=null;document.querySelectorAll('#working button.on').forEach(e=>e.classList.remove('on'));if(selected)$('r'+selected)?.classList.remove('on');selected=null;$('details').hidden=true}
 async function details(id,parent){
  let r=byId.get(id);if(!r)return;const request=++seq;
  workingSelection=null;document.querySelectorAll('#working button.on').forEach(e=>e.classList.remove('on'));
  if(selected)$('r'+selected)?.classList.remove('on');selected=id;
- $('r'+id)?.classList.add('on');$('details').hidden=false;let body=$('content');body.replaceChildren();$('details').scrollTop=0;
+ $('r'+id)?.classList.add('on');$('details').hidden=false;let body=$('content');body.replaceChildren();$('content').scrollTop=0;
  $('headline').textContent=r[4];$('headline').title=r[4];$('copy').textContent=short(id);$('copy').onclick=async()=>{await navigator.clipboard.writeText(id);$('copy').textContent='Copied';setTimeout(()=>{if(selected===id)$('copy').textContent=short(id)},1100)};
  body.append(make('div',r[4],'note'),make('div',r[2]+' · '+r[3].replace('T',' ').slice(0,19),'soft'));
  let labels=make('div',undefined,'line');labels.id='detail-refs';for(let t of refs.get(id)||[])labels.append(chip(t));body.append(labels);
@@ -208,7 +276,7 @@ async function refreshWorking(token=epoch){
 async function workingDetails(group,file){
  const f=working?.[group]?.find(x=>x.id===file);if(!f||workingRefreshing)return;closeDetails();const request=++seq,requestRepo=repo,version=working.workingVersion;
  workingSelection={group,file};selected=null;for(let g of ['staged','unstaged'])renderWorkingGroup(g);
- $('details').hidden=false;$('details').scrollTop=0;$('headline').textContent=f.paths.join(' → ');$('headline').title=$('headline').textContent;$('copy').textContent=workingLabels[group];$('copy').onclick=null;
+ $('details').hidden=false;$('content').scrollTop=0;$('headline').textContent=f.paths.join(' → ');$('headline').title=$('headline').textContent;$('copy').textContent=workingLabels[group];$('copy').onclick=null;
  const body=$('content'),comparison=group==='staged'?'HEAD → Index':'Index → Working tree';body.replaceChildren(make('div',comparison+' · '+(f.untracked?'Untracked file (compared with an empty file)':f.paths.join(' → ')),'soft'));const pre=make('pre','Loading…');body.append(pre);
  try{const d=await read('working_patch',{group,file,workingVersion:version});if(request!==seq||requestRepo!==repo||version!==working?.workingVersion)return;
  if(d.workingVersion!==version)throw Error('Working tree changed. Click the file again to read the latest diff');
