@@ -1,0 +1,3 @@
+# Codex Git Graph uses only the Python 3.9+ standard library.
+# There are no third-party Python packages to pin.
+# Codex and Git are system prerequisites documented in README.md.
